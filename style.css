@@ -22,3 +22,10 @@ h1 { position:relative; left:-.16em; }
 .after>p { font-size:clamp(12px,1.25vw,17px); }
 h1 { left:-.28em; }
 .after>p { margin-top:16px; }
+/* Growth followed by a camera flight through the letter o. */
+.story { height:650vh; height:650svh; }
+.composition { will-change:transform; backface-visibility:hidden; }
+@media(prefers-reduced-motion:reduce) {
+  .story { height:100svh; }
+  .composition { will-change:auto; }
+}
