@@ -15,14 +15,34 @@
           <!-- В этом видео название уже встроено. Для видео без текста
                добавьте: <img class="wordmark" src="assets/wordmark.png" alt="Vivamorphia"> -->
         </div>
+        <div class="storefront" aria-hidden="true"><img src="assets/storefront-warm.png" alt="Витрина цветочной мастерской Vivamorphia" fetchpriority="high">
+          <div class="window-life" aria-hidden="true">
+            <div class="glass-reflections"><span class="passing-light"></span><span class="passer passer-one"></span><span class="passer passer-two"></span></div>
+            <span class="lamp-glow lamp-main"></span><span class="lamp-glow lamp-door"></span>
+          </div>
+          <p class="storefront-caption">Исследуй витрину — открой визуальный мир Vivamorphia</p>
+          <nav class="brand-objects" aria-label="Разделы брендбука" inert></nav>
+        </div>
         <div class="hint" aria-label="Прокрутите вниз"><span class="scroll-label">scroll</span><span class="scroll-arrow" aria-hidden="true"></span></div>
       </div>
     </section>
-    <section class="after">
-      <h1>Искусство расцветать</h1>
-      <p>Цветы, в которых живёт характер.</p>
-    </section>
+
   </main>
+  <dialog class="brand-dialog" aria-labelledby="section-title">
+    <button class="section-close" type="button" aria-label="Закрыть раздел">×</button>
+    <p class="section-kicker">VIVAMORPHIA / БРЕНДБУК</p>
+    <h2 id="section-title"></h2><p class="section-description"></p>
+  </dialog>
+  <audio id="street-audio" src="assets/street-ambience.mp3" loop preload="none"></audio>
+  <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Включить звук улицы" title="Включить звук улицы" hidden disabled>
+    <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="sound-gold" x1="0" y1="0" x2="0.7" y2="1"><stop stop-color="#ffe295"/><stop offset=".45" stop-color="#ffc226"/><stop offset="1" stop-color="#bd7611"/></linearGradient></defs>
+      <g fill="url(#sound-gold)" stroke="url(#sound-gold)" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 24h11L34 11v42L19 40H8z" stroke-width="4"/>
+        <g fill="none" stroke-width="5"><path d="M43 23q8 9 0 18M51 14q16 18 0 36"/><path class="sound-slash" d="M7 7l50 50" stroke="#15120b" stroke-width="10"/><path class="sound-slash" d="M7 7l50 50"/></g>
+      </g>
+    </svg>
+  </button>
   <script src="scroll.js"></script>
 </body>
 </html>

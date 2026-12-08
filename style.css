@@ -29,3 +29,107 @@ h1 { left:-.28em; }
   .story { height:100svh; }
   .composition { will-change:auto; }
 }
+/* Continuous portal → chameleon → pulled curtain scene. */
+.story { height:1100vh; height:1100svh; }
+.composition { position:absolute; top:50%; margin-top:calc(-100vw * 9 / 32); z-index:1; }
+.reveal-scene { position:absolute; inset:0; z-index:2; background:#090609; opacity:0; overflow:hidden; }
+.reveal-art { position:absolute; right:0; top:0; width:53%; height:100%; overflow:hidden; }
+.reveal-art img { width:100%; height:100%; object-fit:cover; object-position:50% 45%; }
+.reveal-art::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg,#090609 0%,transparent 24%),linear-gradient(0deg,#09060988,transparent 35%); }
+.reveal-copy { position:absolute; left:8vw; top:50%; transform:translateY(-50%); z-index:1; width:64%; }
+.reveal-kicker { font:12px 'Andale Mono',monospace; letter-spacing:.12em; margin:0 0 32px; }
+.reveal-copy h1 { left:0; position:static; white-space:normal; font-size:clamp(64px,9vw,150px); line-height:1.04; margin:0 0 32px; font-family:'Hello January Cyr',cursive; font-weight:400; }
+.reveal-copy>p:last-child { font:clamp(14px,1.15vw,18px)/1.8 'Andale Mono',monospace; max-width:440px; }
+.curtain,.tongue { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.curtain { z-index:3; visibility:hidden; }
+.chameleon { position:absolute; left:0; top:0; width:min(58vw,950px); aspect-ratio:3/2; z-index:4; pointer-events:none; opacity:0; will-change:transform; }
+.chameleon img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+.head-open { opacity:0; }
+.eyelid { position:absolute; left:70%; top:23.1%; width:5.7%; height:8.4%; border-radius:50%; background:radial-gradient(ellipse at 40% 30%,#e252ac,#b91d81 65%,#6a1648); box-shadow:inset 0 0 3px #660b3e; transform:scaleY(0); }
+.eyelid::after { content:''; position:absolute; top:49%; left:6%; width:88%; height:2px; background:#5d0c3f; transform:rotate(8deg); }
+.tongue { z-index:5; visibility:hidden; }
+@media(max-width:650px) {
+ .chameleon { width:95vw; }
+ .reveal-art { width:100%; height:64%; top:0; }
+ .reveal-art::after { background:linear-gradient(0deg,#090609 0%,#09060911 65%); }
+ .reveal-copy { top:auto; bottom:7vh; transform:none; left:7vw; width:90%; }
+ .reveal-copy h1 { font-size:17vw; margin-bottom:22px; }
+ .reveal-kicker { font-size:10px; margin-bottom:20px; }
+ .reveal-copy>p:last-child { font-size:13px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .story { height:100svh; }
+ .reveal-scene { position:relative; min-height:100svh; opacity:1; }
+ .stage { overflow:visible; }
+ .composition,.curtain,.chameleon,.tongue { display:none; }
+}
+
+/* Five supplied poses, switched directly by scroll. */
+.story { height:900svh; }
+@media(prefers-reduced-motion:reduce) { .story { height:100svh; } .chameleon { display:block; } }
+
+/* Fade up the original storefront after the flight through o. */
+.story { height:900svh; }
+.storefront { position:absolute; inset:0; z-index:2; display:grid; place-items:center; opacity:0; background:#000; }
+.storefront img { display:block; width:100%; height:100%; object-fit:contain; }
+@media(prefers-reduced-motion:reduce) { .story { height:100svh; } .storefront { opacity:1; } }
+
+ .sound-toggle { position:fixed; right:22px; top:22px; z-index:20; display:grid; place-items:center; width:56px; height:56px; padding:8px; border:0; border-radius:50%; background:transparent; color:#ffc226; cursor:pointer; }
+.sound-toggle[hidden] { display:none; }
+.sound-toggle svg { display:block; width:100%; height:100%; filter:drop-shadow(0 1px 2px #0009); }
+.sound-toggle[aria-pressed="true"] .sound-slash { display:none; }
+.sound-toggle:hover { background:transparent; }
+.sound-toggle:focus-visible { outline:2px solid #ffc226; outline-offset:4px; }
+@media(max-width:650px) { .sound-toggle { right:12px; top:12px; width:48px; height:48px; } }
+
+/* Ambient layers follow the image bounds and never intercept navigation. */
+.window-life { position:absolute; pointer-events:none; overflow:hidden; isolation:isolate; }
+.glass-reflections { position:absolute; inset:20.8% 10.1% 22.4% 9%; overflow:hidden; clip-path:polygon(0 0,74.9% 0,74.9% 100%,0 100%,0 0,84% 0,100% 0,100% 100%,84% 100%,84% 0); }
+.passing-light { position:absolute; inset:-30% -80%; opacity:0; background:linear-gradient(112deg,transparent 37%,#ffe8b008 44%,#ffe3a33b 49%,#fff5ce20 52%,transparent 60%); mix-blend-mode:screen; transform:translateX(-45%); animation:car-light 19s linear infinite; }
+.passer { position:absolute; bottom:-32%; left:-30%; width:12%; height:115%; opacity:0; filter:blur(8px); background:radial-gradient(ellipse at 50% 12%,#080e13a8 0 10%,transparent 11%),radial-gradient(ellipse at 50% 84%,#080e1399 0 44%,transparent 46%); transform:translateX(0) skewX(-5deg); animation:walk-by 27s linear infinite; }
+.passer-two { width:10%; height:105%; animation:walk-back 37s linear infinite; filter:blur(11px); }
+.lamp-glow { position:absolute; border-radius:50%; background:radial-gradient(ellipse,#ffcf7838 0%,#ffb63216 35%,transparent 70%); mix-blend-mode:screen; opacity:.5; animation:lamp-breathe 7s ease-in-out infinite alternate; }
+.lamp-main { left:48.6%; top:31%; width:12.5%; height:21%; }
+.lamp-door { left:82.5%; top:23.4%; width:8%; height:15%; animation-duration:9s; animation-delay:-3s; }
+.window-life * { animation-play-state:paused; }
+.is-alive .window-life * { animation-play-state:running; }
+@keyframes car-light { 0%,10% { opacity:0; transform:translateX(-45%); } 12% { opacity:.65; } 23% { opacity:.65; } 27% { opacity:0; transform:translateX(45%); } 100% { opacity:0; transform:translateX(45%); } }
+@keyframes walk-by { 0%,29% { opacity:0; transform:translateX(0) skewX(-5deg); } 30% { opacity:.2; } 40% { opacity:.2; } 42%,100% { opacity:0; transform:translateX(1150%) skewX(4deg); } }
+@keyframes walk-back { 0%,58% { opacity:0; transform:translateX(1400%) skewX(5deg); } 59% { opacity:.15; } 72% { opacity:.15; } 74%,100% { opacity:0; transform:translateX(0) skewX(-4deg); } }
+@keyframes lamp-breathe { from { opacity:.35; transform:scale(.97); } to { opacity:.7; transform:scale(1.035); } }
+@media(prefers-reduced-motion:reduce) { .window-life { display:none; } }
+
+.brand-objects { position:absolute; pointer-events:none; opacity:0; transition:opacity .6s; z-index:4; }
+.brand-objects.is-ready { opacity:1; }
+.brand-object { position:absolute; left:var(--x); top:var(--y); width:var(--w); height:var(--h); transform:translate(-50%,-50%); border:0; padding:0; background:transparent; color:#ffe2a0; cursor:pointer; pointer-events:auto; border-radius:45%; -webkit-tap-highlight-color:transparent; }
+.brand-objects[inert] .brand-object { pointer-events:none; }
+.brand-object::before { content:''; position:absolute; inset:-5%; border-radius:50%; opacity:0; background:radial-gradient(ellipse,#ffcd4333, #ffd9770d 55%,transparent 73%); box-shadow:inset 0 0 24px #ffd75d00; transition:opacity .3s,transform .3s; pointer-events:none; }
+.object-point { position:absolute; left:50%; top:50%; width:8px; height:8px; margin:-4px; background:#ffdf83; border-radius:50%; box-shadow:0 0 7px #ffbd26,0 0 15px #ffd46488; transition:opacity .25s; }
+.object-point::after { content:''; position:absolute; inset:-7px; border:1px solid #ffe29a99; border-radius:50%; animation:object-pulse 3.6s ease-out infinite; animation-delay:var(--delay); }
+.object-label { position:absolute; left:50%; top:calc(50% + 20px); transform:translate(-50%,5px); opacity:0; white-space:nowrap; padding:8px 11px; border:1px solid #dfac4f80; background:#121610ed; border-radius:3px; font:12px/1.3 'Andale Mono',monospace; box-shadow:0 4px 16px #0008; transition:opacity .25s,transform .25s; pointer-events:none; }
+.brand-object:hover,.brand-object:focus-visible { z-index:5; outline:none; }
+.brand-object:hover::before,.brand-object:focus-visible::before { opacity:1; transform:scale(1.04); }
+.brand-object:hover .object-point,.brand-object:focus-visible .object-point { opacity:0; }
+.brand-object:hover .object-label,.brand-object:focus-visible .object-label { opacity:1; transform:translate(-50%,0); }
+.brand-object:focus-visible::before { outline:1px solid #ffdf83; outline-offset:3px; }
+@keyframes object-pulse { 0% { transform:scale(.6); opacity:0; } 20% { opacity:.8; } 85%,100% { transform:scale(1.7); opacity:0; } }
+.brand-dialog { width:min(620px,calc(100% - 32px)); max-height:85svh; padding:48px 38px; border:1px solid #b98a42; border-radius:6px; background:#101a17; color:var(--ivory); box-shadow:0 20px 100px #000b; }
+.brand-dialog::backdrop { background:#0009; backdrop-filter:blur(5px); }
+.section-close { position:absolute; right:12px; top:8px; border:0; background:transparent; color:#ffe2a0; font-size:32px; cursor:pointer; width:44px; height:44px; }
+.section-close:focus-visible { outline:2px solid #ffe2a0; }
+.section-kicker { font:10px/1.5 'Andale Mono',monospace; letter-spacing:.12em; color:#d5b776; }
+.brand-dialog h2 { font:400 clamp(25px,4vw,38px)/1.2 'Andale Mono',monospace; margin:24px 0; }
+.section-description { font:14px/1.9 'Andale Mono',monospace; }
+@media(hover:none),(pointer:coarse) { .object-label { opacity:1; font-size:clamp(6px,1.25vw,11px); padding:4px 5px; top:calc(50% + 9px); transform:translateX(-50%); } .object-point { width:5px; height:5px; margin:-2.5px; } .object-point::after { inset:-4px; } }
+@media(prefers-reduced-motion:reduce) { .object-point::after { animation:none; } .brand-objects,.brand-object::before,.object-label { transition:none; } }
+
+/* Keep the selected object bright while softly dimming its surroundings. */
+.brand-objects::before { content:''; position:absolute; inset:0; background:#000; opacity:0; pointer-events:none; transition:opacity .35s ease; z-index:0; mask-image:radial-gradient(ellipse var(--spot-w,10%) var(--spot-h,15%) at var(--spot-x,50%) var(--spot-y,50%),transparent 48%,#000 100%); }
+.brand-objects.has-highlight::before { opacity:.42; }
+.brand-object { z-index:1; }
+@media(prefers-reduced-motion:reduce) { .brand-objects::before { transition:none; } }
+
+.storefront-caption { position:absolute; bottom:max(10px,env(safe-area-inset-bottom)); left:16px; right:16px; margin:0; z-index:5; text-align:center; color:#f7dca4; font:clamp(10px,1.05vw,16px)/1.5 'Andale Mono',monospace; text-shadow:0 1px 5px #000,0 0 12px #000; pointer-events:none; }
+
+@font-face { font-family:'Lighthaus'; src:url('assets/fonts/Lighthaus.otf') format('opentype'); font-weight:400; font-style:normal; font-display:swap; }
+.object-label,.storefront-caption { font-family:'Lighthaus',serif; font-weight:400; }
