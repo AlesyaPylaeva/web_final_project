@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>VIVAMORPHIA — цветочная мастерская</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=catalog-contained-57">
 </head>
 <body>
   <main>
@@ -15,14 +15,57 @@
           <!-- В этом видео название уже встроено. Для видео без текста
                добавьте: <img class="wordmark" src="assets/wordmark.png" alt="Vivamorphia"> -->
         </div>
+        <div class="storefront" aria-hidden="true"><img src="assets/storefront-warm.png" alt="Витрина цветочной мастерской Vivamorphia" fetchpriority="high">
+          <div class="window-life" aria-hidden="true">
+            <div class="glass-reflections"><span class="passing-light"></span><span class="passer passer-one"></span><span class="passer passer-two"></span></div>
+            <span class="lamp-glow lamp-main"></span><span class="lamp-glow lamp-door"></span>
+          </div>
+          <p class="storefront-caption">Исследуйте витрину — откройте визуальный мир Vivamorphia</p>
+          <nav class="brand-objects" aria-label="Разделы брендбука" inert></nav>
+        </div>
         <div class="hint" aria-label="Прокрутите вниз"><span class="scroll-label">scroll</span><span class="scroll-arrow" aria-hidden="true"></span></div>
       </div>
     </section>
-    <section class="after">
-      <h1>Искусство расцветать</h1>
-      <p>Цветы, в которых живёт характер.</p>
-    </section>
+
   </main>
-  <script src="scroll.js"></script>
+  <dialog class="brand-dialog" aria-labelledby="section-title">
+    <button class="section-close" type="button" aria-label="Вернуться к витрине" title="Вернуться к витрине"><span class="return-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    <div class="section-header" aria-hidden="true"><span class="section-wordmark"><img src="assets/header-wordmark.png" alt="Vivamorphia"></span></div>
+    <h2 id="section-title"></h2><p class="section-description"></p>
+    <article class="typography typography-empty" hidden aria-label="Введение в типографику">
+      <form class="poem-sliders" aria-label="Настройка текста FE Hero Cyrillic" hidden>
+        <label>Высота букв <output>100%</output><input name="height" aria-label="Высота букв" type="range" min="12" max="500" value="100"></label>
+        <label>Ширина букв <output>100%</output><input name="width" aria-label="Ширина букв" type="range" min="23" max="500" value="100"></label>
+        <label>Толщина <output>0</output><input name="weight" aria-label="Толщина букв" type="range" min="0" max="25" step="1" value="0"></label>
+        <label>Курсивность <output>0°</output><input name="slant" aria-label="Наклон букв" type="range" min="0" max="18" value="0"></label>
+        <label>Межстрочный <output>110%</output><input name="leading" aria-label="Межстрочный интервал" type="range" min="15" max="130" value="110"></label>
+      </form>
+      <div class="catalog-dark-background" aria-hidden="true"></div>
+      <canvas class="type-cutout" aria-hidden="true"></canvas>
+      <section class="type-poem-accessible"><h3>Flowers</h3><p>Nature has created many beautiful things, but the most beautiful creation is flowers. Flowers are the eyes of nature — purple violets, blue bells, and sky-blue forget-me-nots. They are all beautiful in their own way, with the brightness of their colors and the elegance of their buds. Flowers are multifaceted, and each of us can find the flower that appeals to us — of any size, type, or color. But what attracts us to flowers is not only their beauty, but also their extraordinary fragrance. The scent is sometimes so strong that it lingers in the memory for a long time, and you can recall a flower just by its scent. Flowers are a great gift that nature has given to humanity; they make our lives better, richer, brighter, and more beautiful. Flowers surround us everywhere — in city parks and flower beds, outside the city, at home, in the office, and so on. Flowers help us to see and discover something creative within ourselves, to see the beautiful. Flowers give us the opportunity to enjoy pleasant aromas and to reveal new facets of the soul. Thanks to flowers, we have created coziness and beauty in our home and at work. Flowers are a universal gift for any holiday or event. Nature has given us flowers so that we can enjoy life, learn to see beauty, and appreciate every moment. Delicate, fragrant, defenseless, and filled with the lightness of thin petals, flowering plants look at us from flower beds and greenhouses, giving us positive emotions in any weather and season. Take care of nature, our green world! Let’s take care of the plants and trees around us together! And together we will admire the vastness of the fields and inhale the scents of blooming meadows!</p></section>
+      <div class="type-poem-controls" hidden><button type="button" class="type-poem-next">О шрифтах ↓</button></div>
+      <section class="type-presentation font-catalog" aria-labelledby="font-catalog-title">
+        <div class="type-reveal-intro catalog-banner"><h3 id="font-catalog-title" class="visually-hidden">Четыре шрифта — один стиль</h3><div class="catalog-circle-title" aria-hidden="true">Четыре шрифта<br><span>— один стиль</span></div></div>
+        <div class="font-catalog-grid">
+          <article class="font-card card-serif"><span class="font-card-index">01 / ЗАГОЛОВКИ</span><h4>Source Serif 4</h4><p>Главные заголовки и названия разделов. Light задаёт сдержанный тон и контрастирует с рукописными фразами.</p><div class="font-style-controls" role="group" aria-label="Начертание примера"><button type="button" data-style="bold" aria-label="Жирное начертание" aria-pressed="false" title="Жирное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h6a4 4 0 0 1 0 8H7zm0 8h7a4 4 0 0 1 0 8H7z"/></svg></button><button type="button" data-style="italic" aria-label="Курсив" aria-pressed="false" title="Курсив"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4h9M5 20h9M15 4L9 20"/></svg></button></div><div class="font-shape-controls"><label title="Ширина примера"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7v10M21 7v10M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg><input type="range" data-shape="width" aria-label="Ширина примера" min="60" max="135" value="100"></label><label title="Высота примера"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4"/></svg><input type="range" data-shape="height" aria-label="Высота примера" min="60" max="150" value="100"></label></div><div class="font-example-viewport"><blockquote lang="en">Flowers are the eyes of nature</blockquote></div></article>
+          <article class="font-card card-script"><span class="font-card-index">02 / АКЦЕНТЫ</span><h4>Hogarth Script</h4><p>Короткие фразы рядом с заголовком. Плавные росчерки добавляют мягкости и свободы.</p><div class="font-style-controls" role="group" aria-label="Начертание примера"><button type="button" data-style="bold" aria-label="Жирное начертание" aria-pressed="false" title="Жирное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h6a4 4 0 0 1 0 8H7zm0 8h7a4 4 0 0 1 0 8H7z"/></svg></button><button type="button" data-style="italic" aria-label="Курсив" aria-pressed="false" title="Курсив"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4h9M5 20h9M15 4L9 20"/></svg></button></div><div class="font-shape-controls"><label title="Ширина примера"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7v10M21 7v10M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg><input type="range" data-shape="width" aria-label="Ширина примера" min="60" max="135" value="100"></label><label title="Высота примера"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4"/></svg><input type="range" data-shape="height" aria-label="Высота примера" min="60" max="150" value="100"></label></div><div class="font-example-viewport"><blockquote lang="en">Flowers are the eyes of nature</blockquote></div></article>
+          <article class="font-card card-inter"><span class="font-card-index">03 / ТЕКСТ И НАВИГАЦИЯ</span><h4>Inter</h4><p>Описания, кнопки и подсказки. ExtraLight 200 делает набор лёгким, спокойным и понятным.</p><div class="font-style-controls" role="group" aria-label="Начертание примера"><button type="button" data-style="bold" aria-label="Жирное начертание" aria-pressed="false" title="Жирное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h6a4 4 0 0 1 0 8H7zm0 8h7a4 4 0 0 1 0 8H7z"/></svg></button><button type="button" data-style="italic" aria-label="Курсив" aria-pressed="false" title="Курсив"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4h9M5 20h9M15 4L9 20"/></svg></button></div><div class="font-shape-controls"><label title="Ширина примера"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7v10M21 7v10M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg><input type="range" data-shape="width" aria-label="Ширина примера" min="60" max="135" value="100"></label><label title="Высота примера"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4"/></svg><input type="range" data-shape="height" aria-label="Высота примера" min="60" max="150" value="100"></label></div><div class="font-example-viewport"><blockquote lang="en">Flowers are the eyes of nature</blockquote></div></article>
+          <article class="font-card card-hero"><span class="font-card-index">04 / ЭКСПЕРИМЕНТ</span><h4>FE Hero Cyrillic</h4><p>Крупный текст для экспериментов с формой. Через буквы видны цветы. Задаёт смелое, энергичное настроение.</p><div class="font-style-controls" role="group" aria-label="Начертание примера"><button type="button" data-style="bold" aria-label="Жирное начертание" aria-pressed="false" title="Жирное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h6a4 4 0 0 1 0 8H7zm0 8h7a4 4 0 0 1 0 8H7z"/></svg></button><button type="button" data-style="italic" aria-label="Курсив" aria-pressed="false" title="Курсив"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4h9M5 20h9M15 4L9 20"/></svg></button></div><div class="font-shape-controls"><label title="Ширина примера"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7v10M21 7v10M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg><input type="range" data-shape="width" aria-label="Ширина примера" min="60" max="135" value="100"></label><label title="Высота примера"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4"/></svg><input type="range" data-shape="height" aria-label="Высота примера" min="60" max="150" value="100"></label></div><div class="font-example-viewport"><blockquote lang="en">Flowers are the eyes of nature</blockquote></div></article>
+        </div>
+      </section>
+    </article>
+    <button class="section-to-top" type="button" aria-label="В начало раздела" title="В начало раздела" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+  </dialog>
+  <audio id="street-audio" src="assets/street-ambience.mp3" loop preload="none"></audio>
+  <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Включить звук улицы" title="Включить звук улицы" hidden disabled>
+    <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="sound-gold" x1="0" y1="0" x2="0.7" y2="1"><stop stop-color="#ffe295"/><stop offset=".45" stop-color="#ffc226"/><stop offset="1" stop-color="#bd7611"/></linearGradient></defs>
+      <g fill="url(#sound-gold)" stroke="url(#sound-gold)" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 24h11L34 11v42L19 40H8z" stroke-width="4"/>
+        <g fill="none" stroke-width="5"><path d="M43 23q8 9 0 18M51 14q16 18 0 36"/><path class="sound-slash" d="M7 7l50 50" stroke="#15120b" stroke-width="10"/><path class="sound-slash" d="M7 7l50 50"/></g>
+      </g>
+    </svg>
+  </button>
+  <script src="scroll.js?v=catalog-contained-57"></script>
 </body>
 </html>
