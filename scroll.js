@@ -18,12 +18,14 @@
   ];
   let sectionTransitioning = false;
   sections.forEach(([name, x, y, width, height, description], index) => {
-    const button = document.createElement('button');
+    const opensGraphics = name === 'Графика и изображения';
+    const button = document.createElement(opensGraphics ? 'a' : 'button');
     button.className = 'brand-object';
-    button.type = 'button';
+    if (opensGraphics) button.href = 'graphics/index.html';
+    else button.type = 'button';
     button.style.cssText = `--x:${x}%;--y:${y}%;--w:${width}%;--h:${height}%;--delay:${index * .23}s`;
     button.setAttribute('aria-label', name);
-    button.setAttribute('aria-haspopup', 'dialog');
+    if (!opensGraphics) button.setAttribute('aria-haspopup', 'dialog');
     function highlightObject() {
       objects.style.setProperty('--spot-x', `${x}%`);
       objects.style.setProperty('--spot-y', `${y}%`);
@@ -40,7 +42,7 @@
     const point = document.createElement('span'); point.className = 'object-point'; point.setAttribute('aria-hidden', 'true');
     const label = document.createElement('span'); label.className = 'object-label'; label.textContent = name;
     button.append(point, label);
-    button.addEventListener('click', async () => {
+    if (!opensGraphics) button.addEventListener('click', async () => {
       if (sectionTransitioning) return;
       sectionTransitioning = true;
       const titleText = document.createElement('span');
@@ -493,5 +495,13 @@
   window.addEventListener('resize', schedule);
   document.addEventListener('visibilitychange', schedule);
   reducedMotion.addEventListener('change', schedule);
+  // The return link lands at the already-lit storefront, not at the start of the intro.
+  function showStorefrontFromLink() {
+    if (location.hash !== '#storefront') return;
+    if (!reducedMotion.matches) scrollTo({top:Math.ceil(innerHeight*6.8),behavior:'instant'});
+    schedule();
+  }
+  window.addEventListener('hashchange', showStorefrontFromLink);
+  if(location.hash==='#storefront') requestAnimationFrame(showStorefrontFromLink);
   schedule();
 })();
