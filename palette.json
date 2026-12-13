@@ -1,0 +1,125 @@
+{
+  "background": "#121111",
+  "colors": [
+    {
+      "name": "Deep Amethyst",
+      "hex": "#1C101A"
+    },
+    {
+      "name": "Merlot",
+      "hex": "#340D1A"
+    },
+    {
+      "name": "Rusty Orange",
+      "hex": "#AD330A"
+    },
+    {
+      "name": "Cultist Robe",
+      "hex": "#371931"
+    },
+    {
+      "name": "Neon Navy",
+      "hex": "#131936"
+    },
+    {
+      "name": "Classic Blue",
+      "hex": "#0F4C81"
+    },
+    {
+      "name": "3547 CP",
+      "hex": "#C38826"
+    },
+    {
+      "name": "Courtyard",
+      "hex": "#4A5E3B",
+      "note": "Sampled from supplied image; no HEX printed on reference"
+    },
+    {
+      "name": "Deep Forest",
+      "hex": "#22372B"
+    },
+    {
+      "name": "Royal Burgundy",
+      "hex": "#740F35"
+    },
+    {
+      "name": "Maroon",
+      "hex": "#550000"
+    },
+    {
+      "name": "Very Dark Violet",
+      "hex": "#17111D"
+    },
+    {
+      "name": "Carbon Black",
+      "hex": "#1A1919"
+    },
+    {
+      "name": "Dark Carbon",
+      "hex": "#121111"
+    }
+  ],
+  "wheel": [
+    {
+      "name": "Golden Palm",
+      "hex": "#AA8805",
+      "pantone": "17-0839 TCX"
+    },
+    {
+      "name": "Cinnamon Stick",
+      "hex": "#9B4722",
+      "pantone": "18-1345 TCX"
+    },
+    {
+      "name": "Red Dahlia",
+      "hex": "#7D2027",
+      "pantone": "19-1555 TCX"
+    },
+    {
+      "name": "Sangria",
+      "hex": "#982551",
+      "pantone": "19-2047 TCX"
+    },
+    {
+      "name": "Dark Purple",
+      "hex": "#582147",
+      "pantone": "19-2524 TCX"
+    },
+    {
+      "name": "Royal Purple",
+      "hex": "#603F83",
+      "pantone": "19-3642 TCX"
+    },
+    {
+      "name": "Deep Blue",
+      "hex": "#44377D",
+      "pantone": "19-3847 TCX"
+    },
+    {
+      "name": "Classic Blue",
+      "hex": "#0F4C81",
+      "pantone": "19-4052 TCX"
+    },
+    {
+      "name": "Deep Teal",
+      "hex": "#18454B",
+      "pantone": "19-4914 TCX"
+    },
+    {
+      "name": "Evergreen",
+      "hex": "#11574A",
+      "pantone": "19-5420 TCX"
+    },
+    {
+      "name": "Hunter Green",
+      "hex": "#335749",
+      "pantone": "19-5511 TCX"
+    },
+    {
+      "name": "Martini Olive",
+      "hex": "#716A4D",
+      "pantone": "18-0625 TCX"
+    }
+  ],
+  "wheelSource": "https://columbiaomnistudio.com/pages/pantone-fhi-hex-rgb-color-chart"
+}

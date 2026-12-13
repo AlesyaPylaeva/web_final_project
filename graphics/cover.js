@@ -50,4 +50,7 @@
  reduced.addEventListener?.('change',paint);
  document.fonts?.ready.then(measure);
  measure();root.dataset.coverReady='true';
+ if(!reduced.matches && !location.hash) title.forEach(el=>el.animate([
+  {translate:`0 ${innerHeight*.55}px`,opacity:0},{translate:'0px 0',opacity:1}
+ ],{duration:1100,easing:'cubic-bezier(.22,.65,.25,1)'}));
 })();

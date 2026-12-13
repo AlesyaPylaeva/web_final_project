@@ -260,3 +260,25 @@ h3{font-weight:300;color:var(--gold);font-family:var(--body)}
 /* Only the website artwork gets a little more room; the layout stays fixed. */
 .application .display[data-format="web"] .mock{overflow:visible}
 .application .display[data-format="web"] .mock img#mock-flower{left:-3%;width:106%}
+
+/* Shared brand background across chapters. */
+:root { --ink:#121111; }
+html,body,.wash { background:#121111; }
+.tint { background:none; }
+.cover { background:#121111; }
+
+@font-face{font-family:'Ceremonious Three';src:url('../assets/fonts/CeremoniousThree.ttf') format('truetype');font-weight:400;}
+.masthead h1,.cover-measure{font-family:'Ceremonious Three',cursive;font-weight:400;letter-spacing:0;}
+
+@font-face{font-family:'Bickham Script Three';src:url('../assets/fonts/BickhamScriptThree.ttf') format('truetype');font-weight:400;}
+.masthead h1,.cover-measure{font-family:'Bickham Script Three',cursive;font-weight:400;letter-spacing:0;}
+
+.cover-measure {justify-self:center;text-align:center;}
+.cover-measure span {margin-inline:auto;}
+.masthead h1 {font-size:34px;}
+@media(max-width:650px){.masthead h1{font-size:27px;}}
+
+.masthead h1 {position:relative;top:6px;}
+
+.masthead h1 {font-size:38px;top:10px;}
+@media(max-width:650px){.masthead h1{font-size:30px;}}

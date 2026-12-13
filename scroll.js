@@ -51,7 +51,17 @@
       sectionDialog.querySelector('.section-description').textContent = description;
       const isType = index === 3;
       sectionDialog.classList.toggle('is-type', isType);
+      sectionDialog.classList.toggle('is-color', name === 'Цвет');
+      combinationSettledAt=null;
+      colorOpeningPlayed=false; colorCopy.classList.remove('is-revealing');
+      sectionDialog.classList.remove('meadow-introducing');
+      meadow.classList.remove('has-pointer','has-interacted');
+      meadowUnlockAt=Infinity;cardStack.classList.remove('is-visible');
+      clearTimeout(stackClearTimer);stackSessionActive=false;
+      cardHistory.splice(0).forEach(entry=>entry.node?.remove());pinnedFlower=null;
+      sectionDialog.classList.remove('is-color-docked'); lastColorWheelEvent=-Infinity;
       sectionDialog.querySelector('.typography').hidden = !isType;
+      sectionDialog.querySelector('.color-chapter').hidden = name !== 'Цвет';
       sectionDialog.querySelector('.section-description').hidden = isType;
       objects.classList.remove('has-highlight');
       document.body.classList.add('section-open');
@@ -80,7 +90,7 @@
       clearTimeout(introTimer); introTimer = 0; introStartScroll = null; introStartedAt = null; poemStartedAt = null;
         animateSectionHeading();
         const entrance = reduced ? null : titleText.animate([
-          {translate:`${window.innerWidth}px 0`,opacity:0},
+          {translate:`0 ${window.innerHeight*.55}px`,opacity:0},
           {translate:'0px 0',opacity:1}
         ], {duration:1100,easing:'cubic-bezier(.22,.65,.25,1)'});
         await Promise.all([
@@ -118,6 +128,250 @@
       fitExample();
     }));
   });
+  // Pantone FHI TCX screen approximations, in clockwise hue order.
+  const wheelColors = [["Golden Palm", "#AA8805", "17-0839 TCX"], ["Cinnamon Stick", "#9B4722", "18-1345 TCX"], ["Red Dahlia", "#7D2027", "19-1555 TCX"], ["Sangria", "#982551", "19-2047 TCX"], ["Dark Purple", "#582147", "19-2524 TCX"], ["Royal Purple", "#603F83", "19-3642 TCX"], ["Deep Blue", "#44377D", "19-3847 TCX"], ["Classic Blue", "#0F4C81", "19-4052 TCX"], ["Deep Teal", "#18454B", "19-4914 TCX"], ["Evergreen", "#11574A", "19-5420 TCX"], ["Hunter Green", "#335749", "19-5511 TCX"], ["Martini Olive", "#716A4D", "18-0625 TCX"]];
+  const wheelRing = sectionDialog.querySelector('.color-wheel-ring');
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const wheelStep = 360 / wheelColors.length;
+  const wheelPoint = (radius, degrees) => {
+    const angle = (degrees - 90) * Math.PI / 180;
+    return [310 + radius * Math.cos(angle), 310 + radius * Math.sin(angle)];
+  };
+  wheelColors.forEach(([name, hex], index) => {
+    const start = index * wheelStep - wheelStep / 2 + .18;
+    const end = start + wheelStep - .36;
+    const a = wheelPoint(255,start), b = wheelPoint(255,end);
+    const c = wheelPoint(104,end), d = wheelPoint(104,start);
+    const wedge = document.createElementNS(svgNS,'path');
+    wedge.setAttribute('d',`M${a} A255 255 0 0 1 ${b} L${c} A104 104 0 0 0 ${d} Z`);
+    wedge.setAttribute('fill',hex);
+    const title = document.createElementNS(svgNS,'title');
+    title.textContent = `${name} ${hex}`;
+    wedge.append(title); wheelRing.append(wedge);
+  });
+  let wheelTurns = 0, wheelBusy = false, colorOpeningPlayed = false;
+  let wheelAnimation = null, lastColorWheelEvent = -Infinity;
+  const colorCopy = sectionDialog.querySelector('.color-word-reveal');
+  let colorWordIndex = 0;
+  colorCopy.querySelectorAll('p').forEach(p=>{
+    const words=p.textContent.split(/\s+/); p.replaceChildren();
+    words.forEach((word,index)=>{
+      const span=document.createElement('span');span.textContent=word;
+      span.style.setProperty('--word-delay',`${colorWordIndex++ * 180}ms`);
+      p.append(span);if(index<words.length-1)p.append(' ');
+    });
+  });
+  function displayWheelColor(index) {
+    const [name,hex,code]=wheelColors[index];
+    const card=sectionDialog.querySelector('.wheel-current');
+    card.style.backgroundColor=hex;
+    sectionDialog.querySelector('.wheel-color-name').textContent=name;
+    sectionDialog.querySelector('.wheel-color-code').textContent=code;
+    sectionDialog.querySelector('.wheel-color-hex').textContent=hex;
+  }
+  async function spinColorWheel() {
+    if(wheelBusy)return;
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    wheelBusy=true;
+    const currentIndex=wheelTurns % wheelColors.length;
+    // Always land on a different sector; avoid an apparently unchanged result.
+    const randomIndex=(currentIndex+1+Math.floor(Math.random()*(wheelColors.length-1))) % wheelColors.length;
+    const nextTurns=wheelTurns+wheelColors.length*2+(randomIndex-currentIndex+wheelColors.length)%wheelColors.length;
+    try {
+      if(!reduced) {
+        wheelAnimation=wheelRing.animate([
+          {transform:`rotate(${-wheelTurns * wheelStep}deg)`},
+          {transform:`rotate(${-nextTurns * wheelStep}deg)`}
+        ],{duration:1000,easing:'cubic-bezier(.12,.66,.16,1)',fill:'forwards'});
+        await wheelAnimation.finished;
+      }
+      wheelTurns=nextTurns;
+      wheelRing.style.transform=`rotate(${-wheelTurns * wheelStep}deg)`;
+      wheelAnimation?.cancel();wheelAnimation=null;
+      displayWheelColor(randomIndex);
+    } catch {} finally {wheelBusy=false;}
+  }
+  displayWheelColor(0);
+  sectionDialog.querySelector('.color-wheel-turn').addEventListener('click',spinColorWheel);
+  const meadow=sectionDialog.querySelector('.flower-meadow');
+  // Each SVG is a viewport onto one flower in the supplied transparent sheet.
+  const meadowFlowers=[
+    ['Гладиолус','Burgundy','#760E29','gladiolus'],
+    ['Калла','Rose','#D48299','calla'],
+    ['Коробочка лотоса','Olive','#87933D','lotus-pod'],
+    ['Орхидея','Golden Yellow','#D9AF28','orchid'],
+    ['Ирис','Deep Violet','#482052','iris'],
+    ['Стрелиция','Amber','#D88617','strelitzia'],
+    ['Гортензия','Indigo','#344F92','hydrangea'],
+    ['Дельфиниум','Sky Blue','#8AB4CC','delphinium'],
+    ['Георгин','Crimson','#9E1934','dahlia'],
+    ['Брассика','Forest Green','#52683A','brassica']
+  ];
+  let combinationSettledAt=null, combinationFadeFrame=0;
+  let pinnedFlower=null, meadowUnlockAt=0;
+  const cardStack=document.createElement('div');cardStack.className='meadow-card-stack';
+  const liveCard=sectionDialog.querySelector('.meadow-caption');
+  liveCard.before(cardStack);cardStack.append(liveCard);
+  const cardHistory=[];
+  let stackSessionActive=false,stackClearTimer=0;
+  function clearCardHistory(){
+    cardHistory.splice(0).forEach(entry=>entry.node?.remove());
+    liveCard.style.removeProperty('--card-angle');liveCard.style.removeProperty('--card-x');liveCard.style.removeProperty('--card-y');
+  }
+  function stackFlowerCard(index) {
+    clearTimeout(stackClearTimer);
+    if(!stackSessionActive){clearCardHistory();stackSessionActive=true;}
+    cardStack.classList.add('is-visible');
+    if(cardHistory.length && cardHistory[cardHistory.length-1].index===index)return;
+    if(cardHistory.length) {
+      const snapshot=liveCard.cloneNode(true);
+      snapshot.removeAttribute('aria-live');snapshot.setAttribute('aria-hidden','true');
+      snapshot.classList.add('meadow-card-snapshot');
+      cardStack.insertBefore(snapshot,liveCard);
+      cardHistory[cardHistory.length-1].node=snapshot;
+    }
+    cardHistory.push({index,node:null});
+    const depth=cardHistory.length-1;
+    liveCard.style.setProperty('--card-angle',`${[0,-2.5,2,-1.5,3,-2,1.5,-3,1,2.5][depth%10]}deg`);
+    liveCard.style.setProperty('--card-x',`${[0,-15,18,-8,12,-18,7,20,-10,4][depth%10]}px`);
+    liveCard.style.setProperty('--card-y',`${[0,8,-10,13,-6,4,-12,9,-3,6][depth%10]}px`);
+    liveCard.style.zIndex=String(depth+1);
+  }
+  const flowerButtons=meadowFlowers.map(([name,shade,hex,asset],i)=>{
+    const button=document.createElement('button');button.type='button';button.className='meadow-flower';
+    button.style.setProperty('--flower-height',`${[39,29,32,29,27,37,36,34,29,30][i]}vh`);
+    button.style.setProperty('--wave-delay',`${i*120}ms`);
+    button.setAttribute('aria-label',`${name}, ${shade}, ${hex}`);button.setAttribute('aria-pressed','false');
+    const longStem=document.createElement('img');
+    longStem.className='long-stem-flower';longStem.src=`assets/meadow-long/${asset}.png?v=96`;
+    longStem.alt='';longStem.draggable=false;button.append(longStem);
+    const show=()=>{if(performance.now()<meadowUnlockAt)return;stackFlowerCard(i);const caption=liveCard;caption.classList.add('is-visible');const matches={gladiolus:['19-1555 TCX','Red Dahlia','#7D2027'],calla:['17-1930 TCX','Chateau Rose','#D2738F'],'lotus-pod':['18-0625 TCX','Martini Olive','#716A4D'],orchid:['17-0839 TCX','Golden Palm','#AA8805'],iris:['19-3642 TCX','Royal Purple','#603F83'],strelitzia:['18-1345 TCX','Cinnamon Stick','#9B4722'],hydrangea:['19-4052 TCX','Classic Blue','#0F4C81'],delphinium:['15-4030 TCX','Cerulean','#9BB7D4'],dahlia:['19-2047 TCX','Sangria','#982551'],brassica:['19-5511 TCX','Hunter Green','#335749']};
+      const [code,colorName,colorHex]=matches[asset];
+      liveCard.querySelector('.meadow-flower-name').textContent=code;liveCard.querySelector('.meadow-shade').textContent=colorName;liveCard.querySelector('.meadow-hex').textContent=colorHex;caption.style.setProperty('--flower-color',colorHex);};
+    button.addEventListener('meadowselect',show);button.addEventListener('focus',()=>{if(performance.now()<meadowUnlockAt)return;show();waveFlowers(i);});
+    button.addEventListener('click',()=>{if(performance.now()<meadowUnlockAt)return;pinnedFlower=pinnedFlower===i?null:i;flowerButtons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===pinnedFlower)));show();});
+    meadow.append(button);return button;
+  });
+  function waveFlowers(index){flowerButtons.forEach((button,i)=>{const strength=Math.exp(-Math.pow((i-index)/1.3,2));button.style.setProperty('--flower-scale',1+strength*.23);button.style.setProperty('--flower-lift',`${-strength*38}px`);});}
+  meadow.addEventListener('pointermove',event=>{
+    if(performance.now()<meadowUnlockAt)return;
+    meadow.classList.add('has-pointer','has-interacted');
+    const bounds=meadow.getBoundingClientRect();
+    const position=Math.max(0,Math.min(flowerButtons.length-1,(event.clientX-bounds.left)/bounds.width*flowerButtons.length-.5));
+    waveFlowers(position);
+    flowerButtons[Math.round(position)].dispatchEvent(new Event('meadowselect'));
+  });
+  meadow.addEventListener('pointerleave',()=>{
+    meadow.classList.remove('has-pointer');
+    waveFlowers(-100);pinnedFlower=null;
+    flowerButtons.forEach(button=>button.setAttribute('aria-pressed','false'));
+    stackSessionActive=false;
+    cardStack.classList.remove('is-visible');
+    clearTimeout(stackClearTimer);
+    stackClearTimer=setTimeout(()=>{if(!stackSessionActive)clearCardHistory();},450);
+  });
+
+  const chameleonScene=sectionDialog.querySelector('.color-next-block');
+  const chameleonBase=chameleonScene.querySelector('.color-chameleon');
+  const pairings=[
+    ['Розовый и лесной','#FEB6C6','#2B4321'],
+    ['Жёлтый и фиолетовый','#FFEB55','#3C1950'],
+    ['Оранжевый и индиго','#FC8C12','#1B1E76'],
+    ['Голубой и гранатовый','#BDE0FF','#51000E'],
+    ['Вишня и матча','#780F0F','#ACC048']
+  ];
+  const colorReflection=document.createElement('div');colorReflection.className='color-reflection';
+  const reflectionParagraphs=[
+    'Цвет говорит раньше слов. Ещё до того, как мы различим детали, он рождает первое чувство — и становится ключом ко всему, что откроется дальше.',
+    'В глубоких оттенках мы видим не печаль, а внутреннюю полноту. Чувства, которым не всегда находится название. Тихое узнавание себя. Красоту, которая раскрывается, когда перестаёшь спешить.',
+    'Эта глубина приглашает задержать взгляд — и почувствовать больше, чем видно с первого взгляда.'
+  ];
+  let reflectionWord=0;
+  reflectionParagraphs.forEach(text=>{const p=document.createElement('p');text.split(/\s+/).forEach((word,i)=>{if(i)p.append(' ');const span=document.createElement('span');span.textContent=word;span.style.setProperty('--reveal-delay',`${reflectionWord++*110}ms`);p.append(span);});colorReflection.append(p);});
+  chameleonScene.append(colorReflection);
+  const bouquetCard=document.createElement('figure');bouquetCard.className='pairing-bouquet-card';
+  bouquetCard.style.setProperty('--pair-glass',pairings[0][1]);
+  const bouquetPhoto=document.createElement('video');bouquetPhoto.src='assets/pairing-bouquet-animation.mp4';bouquetPhoto.autoplay=true;bouquetPhoto.loop=true;bouquetPhoto.muted=true;bouquetPhoto.playsInline=true;bouquetPhoto.setAttribute('aria-label','Анимация букета');
+  bouquetCard.append(bouquetPhoto);chameleonScene.append(bouquetCard);
+  const pairingControls=document.createElement('div');pairingControls.className='chameleon-pairings';
+  pairingControls.setAttribute('role','group');pairingControls.setAttribute('aria-label','Сочетания цветов хамелеона');
+  const coloredChameleon=chameleonBase.cloneNode();coloredChameleon.classList.add('chameleon-recolored');coloredChameleon.alt='';chameleonScene.append(coloredChameleon);
+  let pairingRequest=0;
+  const rgb=hex=>hex.slice(1).match(/../g).map(value=>parseInt(value,16));
+  async function recolorChameleon(pair,index){
+    const request=++pairingRequest;
+    await chameleonBase.decode();if(request!==pairingRequest)return;
+    if(index<5){
+      const next=chameleonBase.cloneNode();next.classList.add('chameleon-recolored');next.alt='';
+      next.src=['assets/color-chameleon.png','assets/color-chameleon-purple-yellow.png','assets/color-chameleon-orange-indigo.png','assets/color-chameleon-blue-garnet.png','assets/color-chameleon-cherry-matcha.png'][index];next.style.opacity='0';
+      chameleonScene.insertBefore(next,pairingControls);await next.decode();
+      if(request!==pairingRequest){next.remove();return;}
+      const old=[...chameleonScene.querySelectorAll('.chameleon-recolored')].filter(el=>el!==next);
+      const previous=old.length?old:[chameleonBase];
+      await Promise.all([
+        next.animate([{opacity:0},{opacity:1}],{duration:650,fill:'forwards',easing:'ease-in-out'}).finished,
+        ...previous.map(el=>el.animate([{opacity:getComputedStyle(el).opacity},{opacity:0}],{duration:650,fill:'forwards',easing:'ease-in-out'}).finished)
+      ]);
+      next.style.opacity='1';chameleonBase.style.opacity='0';old.forEach(el=>el.remove());return;
+    }
+
+    const canvas=document.createElement('canvas');canvas.width=chameleonBase.naturalWidth;canvas.height=chameleonBase.naturalHeight;
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(chameleonBase,0,0);
+    const pixels=ctx.getImageData(0,0,canvas.width,canvas.height),a=rgb(pair[1]),b=rgb(pair[2]);
+    for(let i=0;i<pixels.data.length;i+=4){
+      const r=pixels.data[i],g=pixels.data[i+1],bl=pixels.data[i+2];
+      if(!pixels.data[i+3])continue;
+      const pink=r>g*1.22 && bl>g*.93;
+      const green=g>r*.93 && g>bl*1.18;
+      if(!pink&&!green)continue;
+      const target=pink?a:b;
+      const light=(r*.2126+g*.7152+bl*.0722)/255;
+      const targetLight=(target[0]*.2126+target[1]*.7152+target[2]*.0722)/255;
+      const factor=.45+light*.9;
+      for(let c=0;c<3;c++)pixels.data[i+c]=Math.min(255,target[c]*factor+Math.max(0,light-.65)*75);
+    }
+    ctx.putImageData(pixels,0,0);
+    const next=coloredChameleon.cloneNode();next.src=canvas.toDataURL();next.style.opacity='0';chameleonScene.insertBefore(next,pairingControls);
+    await next.decode();if(request!==pairingRequest){next.remove();return;}
+    const old=[...chameleonScene.querySelectorAll('.chameleon-recolored')].filter(el=>el!==next);
+    const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:650;
+    await next.animate([{opacity:0},{opacity:1}],{duration,fill:'forwards',easing:'ease-in-out'}).finished;
+    next.style.opacity='1';old.forEach(el=>el.remove());
+  }
+  coloredChameleon.remove();
+  pairings.forEach((pair,index)=>{
+    const button=document.createElement('button');button.type='button';button.className='chameleon-pair';button.style.background='transparent';
+    const swatch=document.createElementNS(svgNS,'svg');swatch.setAttribute('viewBox','0 0 100 100');swatch.setAttribute('aria-hidden','true');
+    const leftHalf=document.createElementNS(svgNS,'path');leftHalf.setAttribute('d','M50 1 A49 49 0 0 0 50 99 Z');leftHalf.setAttribute('fill',pair[1]);
+    const rightHalf=document.createElementNS(svgNS,'path');rightHalf.setAttribute('d','M50 1 A49 49 0 0 1 50 99 Z');rightHalf.setAttribute('fill',pair[2]);
+    swatch.append(leftHalf,rightHalf);button.append(swatch);
+    button.setAttribute('aria-label',`${pair[0]}: ${pair[1]} и ${pair[2]}`);button.title=pair[0];button.setAttribute('aria-pressed',String(index===0));
+    button.addEventListener('click',()=>{bouquetCard.style.setProperty('--pair-glass',pair[1]);pairingControls.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));recolorChameleon(pair,index);});
+    pairingControls.append(button);
+  });
+  chameleonScene.append(pairingControls);
+  const surfaces=sectionDialog.querySelector('.color-surfaces');
+  const surfacePicker=surfaces.querySelector('.surfaces-picker');
+  const surfaceImages=['assets/pairing-bouquet-preview.jpg','assets/bouquet-yellow-purple.png','assets/bouquet-orange-indigo.png','assets/bouquet-blue-garnet.png','assets/bouquet-cherry-matcha.png'];
+  function selectSurfacePair(index){
+    const pair=pairings[index];
+    surfaces.style.setProperty('--surface-accent',pair[1]);
+    surfaces.style.setProperty('--surface-secondary',pair[2]);
+    surfaces.querySelectorAll('.surfaces-grid img').forEach(img=>{img.src=surfaceImages[index];img.alt=`Применение сочетания: ${pair[0]}`;});
+    surfacePicker.querySelectorAll('button').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+  }
+  pairings.forEach((pair,i)=>{
+    const b=document.createElement('button');
+    b.className='surface-palette-pair';
+    b.style.setProperty('--angle',`${i*72}deg`);
+    const pairSvg=document.createElementNS(svgNS,'svg');pairSvg.setAttribute('viewBox','0 0 100 100');pairSvg.setAttribute('aria-hidden','true');
+    const first=document.createElementNS(svgNS,'path');first.setAttribute('d','M50 1 A49 49 0 0 0 50 99 Z');first.setAttribute('fill',pair[1]);
+    const second=document.createElementNS(svgNS,'path');second.setAttribute('d','M50 1 A49 49 0 0 1 50 99 Z');second.setAttribute('fill',pair[2]);
+    pairSvg.append(first,second);b.append(pairSvg);
+    b.setAttribute('aria-label',pair[0]);b.title=pair[0];
+    b.addEventListener('click',()=>selectSurfacePair(i));surfacePicker.append(b);
+  });
+  selectSurfacePair(0);
   const toTopButton = sectionDialog.querySelector('.section-to-top');
   toTopButton.addEventListener('click', () => sectionDialog.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
   const catalogSurface = sectionDialog.querySelector('.font-catalog');
@@ -125,6 +379,12 @@
     if (event.ctrlKey) return;
     // Fixed panels must scroll the chapter rather than the locked document behind it.
     event.preventDefault();
+    if(false && sectionDialog.classList.contains('is-color-docked') && event.deltaY>0) {
+      const now=performance.now(),newGesture=now-lastColorWheelEvent>220;
+      lastColorWheelEvent=now;
+      if(newGesture)spinColorWheel();
+      return;
+    }
     const unit = event.deltaMode === 1 ? 18 : event.deltaMode === 2 ? sectionDialog.clientHeight : 1;
     sectionDialog.scrollTop += event.deltaY * unit;
   }, {passive:false});
@@ -239,7 +499,7 @@
     poemDrawSignature = signature;
     const ctx = cutoutContext;
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
-    ctx.fillStyle = '#000'; ctx.fillRect(0,0,poemWidth,poemHeight);
+    ctx.fillStyle = '#121111'; ctx.fillRect(0,0,poemWidth,poemHeight);
     poemLayout.forEach((word,index) => {
       const reveal = reduced ? 1 : Math.min(1,Math.max(0,(elapsed-index*55)/170));
       if (!reveal) return;
@@ -276,6 +536,72 @@
     toTopButton.hidden = sectionDialog.scrollTop < window.innerHeight * .5;
     const introReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const dockScroll = window.innerHeight * .85;
+    const surfacesUnlocked=combinationSettledAt!==null && performance.now()-combinationSettledAt>=1300;
+    if(sectionDialog.classList.contains('is-color') && !surfacesUnlocked && sectionDialog.scrollTop>window.innerHeight*2.6)sectionDialog.scrollTop=window.innerHeight*2.6;
+    const surfacesProgress=Math.min(1,Math.max(0,(sectionDialog.scrollTop/window.innerHeight-2.6)/.8));
+    surfaces.classList.toggle('is-visible',sectionDialog.classList.contains('is-color') && surfacesProgress>0);
+    surfaces.style.setProperty('--surfaces-y',`${(1-surfacesProgress)*100}vh`);
+    surfaces.inert=surfacesProgress<.99;
+    chameleonScene.style.opacity=String(1-surfacesProgress);
+
+    if(sectionDialog.classList.contains('is-color') && performance.now()<meadowUnlockAt && sectionDialog.scrollTop>window.innerHeight) {
+      sectionDialog.scrollTop=window.innerHeight;
+    }
+    if(sectionDialog.classList.contains('is-color') && sectionDialog.scrollTop < dockScroll * .8 && colorOpeningPlayed) {
+      colorOpeningPlayed=false;
+      sectionDialog.classList.remove('meadow-introducing');
+      meadow.classList.remove('has-pointer');
+      meadowUnlockAt=Infinity;
+      cardStack.classList.remove('is-visible');
+      clearTimeout(stackClearTimer);stackSessionActive=false;clearCardHistory();
+      pinnedFlower=null;waveFlowers(-100);
+      flowerButtons.forEach(button=>button.setAttribute('aria-pressed','false'));
+    }
+
+    const skyProgress = Math.min(1,Math.max(0,sectionDialog.scrollTop / dockScroll));
+    const skyEase = skyProgress * skyProgress * (3 - 2 * skyProgress);
+    const meadowExit = Math.min(1,Math.max(0,(sectionDialog.scrollTop/window.innerHeight-1.12)/1.05));
+    const meadowExitEase = meadowExit*meadowExit*(3-2*meadowExit);
+    const combinationScroll=sectionDialog.scrollTop/window.innerHeight;
+    if(combinationScroll<2.45)combinationSettledAt=null;
+    else if(combinationSettledAt===null)combinationSettledAt=performance.now();
+    const combinationElapsed=combinationSettledAt===null?0:performance.now()-combinationSettledAt;
+    const combinationOpacity=Math.min(1,Math.max(0,(combinationScroll-1.8)/.12))*Math.max(0,1-Math.max(0,combinationElapsed-1000)/300);
+    if(sectionDialog.open && sectionDialog.classList.contains('is-color') && combinationSettledAt!==null && combinationElapsed<1300 && !combinationFadeFrame) {
+      combinationFadeFrame=requestAnimationFrame(()=>{combinationFadeFrame=0;animateSectionHeading();});
+    }
+    sectionDialog.style.setProperty('--combinations-intro-opacity',combinationOpacity);
+    pairingControls.classList.toggle('is-ready',sectionDialog.classList.contains('is-color') && combinationSettledAt!==null && combinationElapsed>=1300);
+    pairingControls.inert=!(sectionDialog.classList.contains('is-color') && combinationSettledAt!==null && combinationElapsed>=1300);
+    bouquetCard.classList.toggle('is-ready',pairingControls.classList.contains('is-ready'));
+    colorReflection.classList.toggle('is-ready',pairingControls.classList.contains('is-ready'));
+    const chameleonProgress=Math.min(1,Math.max(0,(sectionDialog.scrollTop/window.innerHeight-1.8)/.65));
+    const chameleonEase=chameleonProgress*chameleonProgress*(3-2*chameleonProgress);
+    sectionDialog.classList.toggle('color-next-visible',sectionDialog.classList.contains('is-color') && chameleonProgress>0);
+    sectionDialog.style.setProperty('--chameleon-rise',`${(1-chameleonEase)*105}%`);
+    sectionDialog.style.setProperty('--chameleon-scroll-y',`${Math.max(0,2.45*window.innerHeight-sectionDialog.scrollTop)}px`);
+    sectionDialog.style.setProperty('--meadow-exit-x',`${meadowExitEase*110}vw`);
+    sectionDialog.style.setProperty('--meadow-exit-y',`${meadowExitEase*16}vh`);
+    sectionDialog.style.setProperty('--meadow-exit-opacity',1-meadowExitEase);
+    sectionDialog.classList.toggle('meadow-is-leaving',sectionDialog.classList.contains('is-color') && meadowExit>0);
+    const skyOverflow=Math.max(0,window.innerWidth*(1672/941)-window.innerHeight);
+    const skyTravel=Math.max(0,sectionDialog.scrollTop-window.innerHeight)*.65;
+    sectionDialog.style.setProperty('--sky-pan-y',`${Math.max(-skyOverflow,-skyOverflow*.58-skyTravel)}px`);
+    const groundFade=Math.min(1,Math.max(0,(sectionDialog.scrollTop/window.innerHeight-1.12)/.5));
+    sectionDialog.style.setProperty('--ground-opacity',1-groundFade);
+    if(sectionDialog.classList.contains('is-color') && meadowExit>0)cardStack.classList.remove('is-visible');
+
+    sectionDialog.style.setProperty('--sky-reveal',skyEase);
+    sectionDialog.style.setProperty('--sky-offset',`${(1-skyEase)*36}px`);
+    sectionDialog.style.setProperty('--sky-position',`${45+skyEase*13}%`);
+    sectionDialog.style.setProperty('--sky-scale',1+(1-skyEase)*.045);
+    sectionDialog.classList.toggle('is-color-docked',sectionDialog.classList.contains('is-color') && sectionDialog.scrollTop >= dockScroll * .94);
+    if(sectionDialog.classList.contains('is-color') && sectionDialog.scrollTop >= dockScroll * .94 && !colorOpeningPlayed) {
+      colorOpeningPlayed=true;
+      colorCopy.classList.add('is-revealing');
+      meadowUnlockAt=performance.now()+2500;
+      sectionDialog.classList.add('meadow-introducing');
+    }
     const introThreshold = window.innerHeight * 4;
     if (sectionDialog.scrollTop < introThreshold) {
       clearTimeout(introTimer); introTimer = 0; introStartScroll = null; introStartedAt = null;
@@ -353,7 +679,7 @@
     } else {
       sectionDialog.style.backgroundPosition = '';
     }
-    if (!sectionDialog.classList.contains('is-type') || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       sectionHeading.style.transform = '';
       sectionHeading.style.opacity = '';
       const span = sectionHeading.querySelector('span');
@@ -365,14 +691,14 @@
     const progress = Math.min(1, sectionDialog.scrollTop / (window.innerHeight * .85));
     const eased = progress * progress * (3 - 2 * progress);
     const headingStyle = getComputedStyle(sectionHeading);
-    const baseTop = parseFloat(headingStyle.paddingTop);
-    const baseLeft = parseFloat(headingStyle.paddingLeft);
-    const smallSize = window.innerWidth < 650 ? 17 : 23;
+    const baseLeft = Math.max(window.innerWidth * .06,(window.innerWidth - titleText.offsetWidth) / 2);
+    const baseTop = (window.innerHeight - titleText.offsetHeight) / 2;
+    const smallSize = window.innerWidth < 650 ? 30 : 38;
     const scale = 1 + (smallSize / parseFloat(headingStyle.fontSize) - 1) * eased;
     titleText.style.left = `${baseLeft}px`;
     titleText.style.top = `${baseTop}px`;
     titleText.style.transformOrigin = 'top left';
-    titleText.style.transform = `translate3d(0,${(10 - baseTop) * eased}px,0) scale(${scale})`;
+    titleText.style.transform = `translate3d(${(window.innerWidth*.06-baseLeft)*eased}px,${(15-baseTop)*eased}px,0) scale(${scale})`;
     titleText.style.opacity = '1';
     if ((poemRunning || (introStartedAt !== null && (introProgress < 1 || panelElapsed < 500))) && sectionDialog.open && !titleFrame) titleFrame = requestAnimationFrame(animateSectionHeading);
 
@@ -380,11 +706,18 @@
   sectionDialog.addEventListener('wheel', event => {
     if (event.defaultPrevented || event.ctrlKey) return;
     event.preventDefault();
+    if(false && sectionDialog.classList.contains('is-color-docked') && event.deltaY>0) {
+      const now=performance.now(),newGesture=now-lastColorWheelEvent>220;
+      lastColorWheelEvent=now;
+      if(newGesture)spinColorWheel();
+      return;
+    }
     const unit = event.deltaMode === 1 ? 18 : event.deltaMode === 2 ? sectionDialog.clientHeight : 1;
     sectionDialog.scrollTop += event.deltaY * unit;
   }, {passive:false});
   sectionDialog.addEventListener('scroll', () => { if (!titleFrame) titleFrame = requestAnimationFrame(animateSectionHeading); }, { passive:true });
   window.addEventListener('resize', animateSectionHeading);
+  document.fonts.ready.then(animateSectionHeading);
   sectionDialog.querySelector('.section-close').addEventListener('click', async () => {
     if (sectionTransitioning) return;
     sectionTransitioning = true;

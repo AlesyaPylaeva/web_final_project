@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>VIVAMORPHIA — цветочная мастерская</title>
-  <link rel="stylesheet" href="style.css?v=catalog-contained-57">
+  <link rel="stylesheet" href="style.css?v=palette-no-border-153">
 </head>
 <body>
   <main>
@@ -31,7 +31,29 @@
   <dialog class="brand-dialog" aria-labelledby="section-title">
     <button class="section-close" type="button" aria-label="Вернуться к витрине" title="Вернуться к витрине"><span class="return-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
     <div class="section-header" aria-hidden="true"><span class="section-wordmark"><img src="assets/header-wordmark.png" alt="Vivamorphia"></span></div>
+    <div class="color-sky" aria-hidden="true"></div>
     <h2 id="section-title"></h2><p class="section-description"></p>
+    <article class="color-chapter" hidden aria-label="Цветочная палитра">
+      <div class="meadow-intro" aria-label="Цвета, которые мы используем"><span>Цвета,</span> <span>которые</span> <span>мы</span> <span>используем</span></div>
+      <div class="meadow-hint">Наведи курсор на цветы</div>
+      <div class="meadow-caption" aria-live="polite"><strong class="meadow-pantone">PANTONE<sup>®</sup></strong><span class="meadow-flower-name"></span><strong class="meadow-shade"></strong><span class="meadow-hex"></span></div>
+      <div class="flower-meadow" role="group" aria-label="Наведите на цветы, чтобы увидеть оттенки"></div><div class="meadow-ground" aria-hidden="true"></div>
+      <div class="color-wheel-layout">
+        <div class="color-wheel-copy"><div class="color-word-reveal"><p>Цвет говорит раньше слов. Ещё до того, как мы различим детали, он рождает первое чувство — и становится ключом ко всему, что откроется дальше.</p><p>В глубоких оттенках мы видим не печаль, а внутреннюю полноту. Чувства, которым не всегда находится название. Тихое узнавание себя. Красоту, которая раскрывается, когда перестаёшь спешить.</p><p>Эта глубина приглашает задержать взгляд — и почувствовать больше, чем видно с первого взгляда.</p></div><div class="wheel-current" aria-live="polite" aria-atomic="true"><div class="wheel-card-caption"><strong>PANTONE<span>®</span></strong><span class="wheel-color-code">17-0839 TCX</span><span class="wheel-color-name">Golden Palm</span><span class="wheel-color-hex">#AA8805</span></div></div></div>
+        <div class="color-wheel-wrap"><span class="wheel-pointer" aria-hidden="true"></span><svg class="color-wheel" viewBox="0 0 620 620" role="img" aria-label="Двенадцать глубоких оттенков в порядке цветового круга"><g class="color-wheel-ring"></g></svg><button type="button" class="color-wheel-turn" aria-label="Вращать цветовой круг"><span>Press</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button></div>
+      </div>
+    </article>
+    <div class="color-combinations-intro">Сочетания, которые мы используем</div>
+    <section class="color-next-block" aria-label="Сочетания цветов"><img class="color-chameleon" src="assets/color-chameleon.png" alt="Розово-зелёный хамелеон на деревянной ветке"></section>
+    <section class="color-surfaces" aria-label="Применение цвета">
+      <h3>Применение цветовых сочетаний на сайте</h3>
+      <div class="surfaces-picker" role="group" aria-label="Выбор цвета макетов"></div>
+      <div class="surfaces-grid">
+        <figure><div class="surface-marketing"><strong>Flowers speak when<br>words are not enough.</strong><img src="assets/pairing-bouquet-preview.jpg" alt="Букет в рекламном макете"></div><figcaption>Marketing</figcaption></figure>
+        <figure><div class="surface-web"><div class="surface-web-title"><strong>A bouquet as unique as you.</strong></div><div class="surface-web-bottom"><div class="bouquet-site"><div class="bouquet-site-nav"><b>Vivamorphia</b><span>Bouquets　Collection　About　Contact</span></div><div class="bouquet-site-hero"><div><small>FLOWERS WITH CHARACTER</small><h4>Let your<br>nature bloom.</h4><span class="bouquet-site-cta">Explore bouquets ↗</span></div><img src="assets/pairing-bouquet-preview.jpg" alt="Главный экран сайта букетов"></div><div class="bouquet-site-footer"><span>Seasonal flowers</span><span>Made for you</span><span>Delivery with care</span></div></div></div></div><figcaption>Web</figcaption></figure>
+        <figure><div class="surface-product"><div class="surface-product-paper"><img src="assets/pairing-bouquet-preview.jpg" alt="Изображение в интерфейсе"></div></div><figcaption>Product</figcaption></figure>
+      </div>
+    </section>
     <article class="typography typography-empty" hidden aria-label="Введение в типографику">
       <form class="poem-sliders" aria-label="Настройка текста FE Hero Cyrillic" hidden>
         <label>Высота букв <output>100%</output><input name="height" aria-label="Высота букв" type="range" min="12" max="500" value="100"></label>
@@ -66,6 +88,6 @@
       </g>
     </svg>
   </button>
-  <script src="scroll.js?v=catalog-contained-57"></script>
+  <script src="scroll.js?v=palette-no-border-153"></script>
 </body>
 </html>
