@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960">
+ <defs>
+  <linearGradient id="sky" x2=".28" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#161519"/><stop offset=".23" stop-color="#29252d"/><stop offset=".54" stop-color="#4f424b"/><stop offset=".77" stop-color="#785349"/><stop offset="1" stop-color="#9a6652"/></linearGradient>
+  <radialGradient id="light" cx=".78" cy=".87" r=".74"><stop stop-color="#e6a077" stop-opacity=".73"/><stop offset=".62" stop-color="#b67761" stop-opacity=".29"/><stop offset="1" stop-color="#87708b" stop-opacity="0"/></radialGradient>
+  <radialGradient id="shade"><stop stop-color="#231c2f" stop-opacity=".75"/><stop offset="1" stop-color="#312438" stop-opacity="0"/></radialGradient>
+  <filter id="soft" x="-35%" y="-70%" width="170%" height="240%"><feGaussianBlur stdDeviation="30"/></filter>
+  <filter id="fine" x="-45%" y="-110%" width="190%" height="320%"><feGaussianBlur stdDeviation="18"/></filter>
+  <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".36" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h1600v960H0z"/>
+ <path fill="url(#light)" d="M0 0h1600v960H0z"/>
+ <ellipse cx="167" cy="408" rx="665" ry="296" fill="url(#shade)" opacity=".72"/>
+ <g filter="url(#soft)">
+  <path fill="#19171f" opacity=".88" d="M-166 190C32 196 58 154 249 175S434 239 604 209s237-32 413 7c-82 24-204 15-298 49s-266 20-389 6S15 258-166 294z"/>
+  <path fill="#d78a65" opacity=".58" d="M367 662c99-58 182-83 306-133s148-97 314-134c-89 84-178 110-288 160S513 617 367 662z"/>
+  <path fill="#332736" opacity=".72" d="M482 580c113-65 216-90 304-140s149-79 293-97c-68 57-158 82-242 125s-198 66-355 112z"/>
+  <path fill="#9d665b" opacity=".72" d="M873 807c126-61 259-63 390-101s216-91 369-94v72c-112 12-217 48-360 79s-204 37-399 44z"/>
+  <path fill="#3c2a35" opacity=".67" d="M964 726c81-35 198-50 320-102s193-110 374-135v67c-115 18-189 64-307 105s-231 54-387 65z"/>
+ </g>
+ <g filter="url(#fine)" opacity=".43" fill="#534052">
+  <path d="M-42 780c154-42 232-38 347-20 66 10 126-8 197-6-94 36-180 43-264 30s-180 13-286 35z"/>
+  <path d="M530 825c145-35 261-56 429-53-83 20-158 41-233 46s-129 1-196 7z"/>
+  <path d="M1183 893c90-36 192-21 260-49s118-35 193-36l2 34c-78 3-143 24-217 30s-158 7-238 21z"/>
+ </g>
+ <path filter="url(#grain)" opacity=".08" d="M0 0h1600v960H0z"/>
+</svg>

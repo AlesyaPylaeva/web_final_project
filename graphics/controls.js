@@ -26,9 +26,9 @@ const notes=[
 const $=s=>document.querySelector(s),stage=$('#stage'),tints=[...document.querySelectorAll('.tint')],fallback=$('#fallback');
 let n=0,f=0,phase=0,format='poster'; const safe=x=>(x+items.length)%items.length;
 const formats={
- poster:{name:'Витринный постер',detail:'В витрине постер читают на ходу. Крупный заголовок первым ловит взгляд, а цветок в выбранном оттенке добавляет глубину, не споря с текстом.'},
- web:{name:'Заставка сайта',detail:'На первом экране цветок крупным планом задаёт настроение. Справа остаётся главный образ, слева достаточно места для заголовка и короткого приглашения.'},
- social:{name:'Публикация',detail:'В ленте должен сразу читаться силуэт. Один цветок и короткая фраза дают заметный акцент, а свободные края помогают ничего не потерять при обрезке.'}
+ poster:{name:'Витринный постер',detail:'На витрину смотрят на ходу. Поэтому заголовок крупный, а цветок занимает свою часть постера и не мешает читать.'},
+ web:{name:'Заставка сайта',detail:'На сайте показываем цветок крупным планом. Слева оставляем спокойное место для заголовка, чтобы его было легко прочитать.'},
+ social:{name:'Публикация',detail:'В ленте даже на маленьком экране должен читаться силуэт. Оставляем один цветок, короткую фразу и запас по краям.'}
 };
 // Keep each possible text's height in the layout, but expose only the active copy.
 const formatCopies = new Map();
@@ -42,20 +42,21 @@ for (const [selector, field] of [['#format-title','name'], ['#format-detail','de
  }
  formatCopies.set(field,[...slot.children]);
 }
-function showFormatCopy(v) {
+function showFormatCopy(v,animate=false) {
  for (const nodes of formatCopies.values()) for (const node of nodes) {
   const active=node.dataset.copyFormat===v;
   node.classList.toggle('is-current',active);
   node.setAttribute('aria-hidden',String(!active));
+  if(active&&animate)window.graphicsWriting?.play(node,{delay:node.tagName==='H3'?0:120,duration:740});
  }
 }
 showFormatCopy('poster');
-function setFormat(v){
+function setFormat(v,animate=false){
  const f=formats[v], [key,,palette,hex]=items[n];format=v;$('#display').dataset.format=v;
- showFormatCopy(v);
+ showFormatCopy(v,animate);
  $('#color-name').textContent=palette;$('#hex').textContent=hex;
  $('#format-swatch').style.setProperty('--format-color',hex);
- $('#mock-flower').src='./art-'+key+'-'+v+'.webp';
+ $('#mock-flower').src='./assets/art/'+key+'-'+v+'.webp';
  $('#mock-flower').alt=f.name+' · '+palette;
  document.querySelectorAll('.tabs button').forEach(el=>el.setAttribute('aria-pressed',el.dataset.format===v));
 }
@@ -67,10 +68,11 @@ function go(by){
  tints[f].style.setProperty('--wash',tint);
  tints[f].classList.add('is-in');tints[1-f].classList.remove('is-in');
  document.documentElement.style.setProperty('--active',hex);
- $('#flower').textContent=flower;$('#palette img').src='./heading-'+key+'.webp';$('#palette img').alt=palette;$('#story-hex').textContent=hex;$('#story').textContent=stories[n];$('#field-note').textContent=notes[n];
+ $('#flower').textContent=flower;$('#palette').textContent=palette;$('#story-hex').textContent=hex;$('#story').textContent=stories[n];$('#field-note').textContent=notes[n];
  $('#counter').textContent=(n+1)+' / '+items.length;
+ window.graphicsWriting?.flower();
 
- fallback.src='./'+key+'.webp';$('#fallback-left').src='./'+items[safe(n-1)][0]+'.webp';$('#fallback-right').src='./'+items[safe(n+1)][0]+'.webp';
+ fallback.src='./assets/'+key+'.webp';$('#fallback-left').src='./assets/'+items[safe(n-1)][0]+'.webp';$('#fallback-right').src='./assets/'+items[safe(n+1)][0]+'.webp';
  if(!stage.classList.contains('has-model')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   fallback.animate([{transform:'translateX('+(Math.sign(by)*24)+'%) scale(.64)',opacity:.35},{transform:'translateX(0) scale(.94)',opacity:1}],{duration:420,easing:'cubic-bezier(.15,.68,.18,1)'});
  }
@@ -103,6 +105,6 @@ $('#next').onclick=()=>go(1);$('#prev').onclick=()=>go(-1);
 const dlg=$('#art-dialog');
 $('#mock').onclick=()=>{const image=$('#mock-flower');$('#large-art').src=image.currentSrc||image.src;$('#large-art').alt=image.alt;dlg.showModal();};
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-document.querySelectorAll('.tabs button').forEach(el=>el.onclick=()=>setFormat(el.dataset.format));
+document.querySelectorAll('.tabs button').forEach(el=>el.onclick=()=>setFormat(el.dataset.format,true));
 window.flowerGallery={items,stage,get state(){return {n,phase}}}; document.documentElement.dataset.controlsReady="true";
 })();

@@ -1,0 +1,245 @@
+@font-face{font-family:"Hogarth Script";src:url("./assets/fonts/HogarthScript.ttf") format("truetype");font-display:swap;font-weight:400}
+@font-face{font-family:"FE Hero Cyrillic";src:url("./assets/fonts/FEHero-Regular.otf") format("opentype");font-display:swap;font-weight:400}
+
+:root{--gutter:6vw;--mast-height:46px;--paper:#f7e9d5;--gold:#e4d7b5;--mast-rule:#f6f1bf88;--ink:#030303}
+body .masthead{
+ inset:0 var(--gutter) auto;height:var(--mast-height);padding:0;
+ background:none;overflow:visible;display:flex;align-items:center;
+ isolation:isolate
+}
+.masthead::before{
+ content:"";position:absolute;inset:0 calc(-1 * var(--gutter));height:calc(var(--mast-height) + 10px);
+ background:linear-gradient(to bottom,#030303 55%,#030303e8 82%,transparent);z-index:-1
+}
+.masthead::after{
+ content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+ background:var(--mast-rule);transform:scaleY(.5);pointer-events:none
+}
+.masthead h1,.masthead a,.cover-measure{color:var(--paper);font-weight:300;letter-spacing:-.036em}
+.masthead h1{font-size:clamp(16px,1.7vw,23px);line-height:1}
+.mast-logo{width:160px;height:39px;object-fit:contain;object-position:right center;opacity:1}
+.cover{align-content:start;padding-top:34svh}
+.cover-measure{font-size:clamp(47px,9vw,150px);line-height:.96}
+.gallery,.application{padding-inline:var(--gutter)}
+.gallery{opacity:clamp(0,calc((var(--intro-progress) - .72) * 3.58),1)}
+.gallery-visual,.flower-card{transform:translateY(calc((1 - var(--intro-progress)) * 30px))}
+.flower-card{margin-top:0}
+.flower-card .eyebrow,.application .eyebrow{font-weight:400;letter-spacing:.145em}
+#palette,#use-title{font:400 clamp(2.4rem,5.1vw,5.3rem)/1.08 "Hogarth Script",cursive;color:var(--paper)}
+.application{padding-top:clamp(32px,5vw,68px)}
+.application .section-head{padding-top:clamp(26px,4vw,47px);border-top:1px solid #f6f1bf35}
+.application .section-head>p:last-child{max-width:48ch;color:var(--muted)}
+.application .workbench{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(24px,6vw,92px);align-items:center}
+.application .manual h3{font-family:"Source Serif 4",serif;font-weight:300;font-size:clamp(2rem,4.35vw,4rem);color:var(--paper)}
+.application .tabs{
+ display:flex;flex-wrap:wrap;gap:clamp(12px,2vw,30px);justify-content:flex-start;
+ padding:0;border-bottom:1px solid #e4d7b541
+}
+.application .tabs button,.application .tabs button[aria-pressed=true]{
+ border:0;border-radius:0;box-shadow:none;background:none;min-height:44px;
+ font:400 clamp(.9rem,1.2vw,1.05rem)/1.2 Inter,sans-serif;
+ color:var(--muted);padding:0 2px 6px;position:relative
+}
+.application .tabs button[aria-pressed=true]{color:var(--paper)}
+.application .tabs button[aria-pressed=true]::after{
+ content:"";position:absolute;bottom:-1px;left:0;right:0;height:1px;background:var(--gold)
+}
+.application .tabs button:focus-visible,.masthead a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.application .display{place-items:center}
+.principles article{border-color:#f6f1bf30}
+@media(max-width:760px){
+ .masthead h1{font-size:clamp(13px,3.8vw,18px)}
+ .mast-logo{width:clamp(74px,25vw,118px);height:33px}
+ .cover{padding-top:37svh}
+ .cover-measure{font-size:clamp(33px,10.6vw,72px)}
+ .application .workbench{grid-template-columns:1fr}
+ .application .display{place-items:center}
+}
+@media(prefers-reduced-motion:reduce){
+ .gallery-visual,.flower-card{transform:none}
+ .gallery{opacity:1}
+}
+
+/* Как в каталоге типографики: FE Hero для названий, Inter для пояснений. */
+.application #use-title,
+.application .manual h3,
+.application .principles h3{
+ font-family:"FE Hero Cyrillic",sans-serif;
+ font-weight:400;
+ font-synthesis:none;
+ letter-spacing:0;
+ color:var(--paper)
+}
+.application #use-title{font-size:clamp(3rem,6.6vw,6.25rem);line-height:.96}
+.application .manual h3{font-size:clamp(2.55rem,4.6vw,4.65rem);max-width:100%;line-height:1}
+.application .principles h3{font-size:clamp(1.7rem,2.4vw,2.3rem);line-height:1.04}
+
+/* Модуль макетов и раскрытие карточек по мере прокрутки. */
+.application{position:relative;padding-top:clamp(34px,6.4vw,82px);padding-bottom:clamp(44px,6vw,90px)}
+.application #use-title{margin:0 0 9px}
+.application .manual .application-intro{
+ font:400 clamp(1.05rem,1.4vw,1.28rem)/1.5 "Source Serif 4",serif;
+ letter-spacing:normal;color:var(--muted);margin:0 0 clamp(19px,2.7vw,34px)
+}
+.application .workbench{padding:0 0 clamp(40px,7vw,96px);background:none;border:0}
+.application-notes{padding:clamp(27px,4.1vw,56px) 0 0;border-top:1px solid #f6f1bf35}
+.application .application-notes > h3{
+ font:400 clamp(2.3rem,4.55vw,4.5rem)/1 "FE Hero Cyrillic",sans-serif;
+ color:var(--paper);margin:0 0 clamp(24px,3vw,40px);font-synthesis:none
+}
+.application-notes .principles{margin:0;gap:clamp(12px,2vw,24px)}
+.application-notes .principles article{
+ min-height:170px;padding:clamp(18px,2.6vw,31px);
+ background:rgba(248,233,213,.075);border:1px solid rgba(246,236,205,.18);border-radius:8px;
+ color:var(--paper);box-shadow:none;
+ transition:transform 270ms ease,background-color 270ms ease,border-color 270ms ease
+}
+.application-notes .principles article p{color:var(--muted);margin-bottom:0}
+@media (hover:hover) and (pointer:fine){
+ .application-notes .principles article:hover{
+  transform:translateY(-5px);background:rgba(248,233,213,.12);
+  border-color:rgba(246,236,205,.42)
+ }
+}
+@media(max-width:760px){
+ .application .workbench{gap:26px}
+ .application-notes .principles article{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .application-notes .principles article{transition:none!important;transform:none!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ .application-notes[data-reveal=true] .principles article:not([data-shown=true]){opacity:0}
+}
+
+/* Силуэты из одной семьи с карточками каталога типографики. */
+.mast-wordmark{display:block;position:relative;flex:0 0 160px;height:39px;overflow:hidden}
+.mast-wordmark .mast-logo{
+ position:absolute;display:block;width:120%;max-width:none;height:auto;
+ left:-10%;top:50%;transform:translateY(-45%);object-fit:initial;opacity:1
+}
+.masthead h1,.masthead a,.cover-measure{color:#e8c984}
+#palette{color:#e8c984}
+.application #use-title,.application .manual h3{color:#e8c984}
+.application .application-notes > h3,.application .principles h3{color:#fff7eb}
+.application .manual .application-intro{color:#f3eee6}
+
+.application-notes .principles article{
+ border:1px solid rgba(246,236,205,.085);
+ background:rgba(248,233,213,.067);
+ padding:clamp(23px,3vw,42px);
+}
+.application-notes .principles article:nth-child(1){
+ border-radius:clamp(50px,7vw,104px) 7px 7px clamp(50px,7vw,104px);
+ padding-left:clamp(34px,4.7vw,61px)
+}
+.application-notes .principles article:nth-child(2){
+ border-radius:clamp(54px,8.5vw,120px) clamp(54px,8.5vw,120px) 7px 7px;
+ padding-top:clamp(32px,4.7vw,63px)
+}
+.application-notes .principles article:nth-child(3){
+ border-radius:clamp(50px,7vw,104px) 7px clamp(50px,7vw,104px) 7px;
+ padding-inline:clamp(30px,3.8vw,52px)
+}
+@media (hover:hover) and (pointer:fine){
+ .application-notes .principles article:hover{
+  background:rgba(248,233,213,.1);border-color:rgba(246,236,205,.17)
+ }
+}
+@media(max-width:760px){
+ .mast-wordmark{flex-basis:clamp(91px,30vw,118px);height:33px}
+ .application-notes .principles article{padding-bottom:26px}
+}
+
+/* Единый оттенок матового золота для фирменных заголовков и знака. */
+:root{--accent-gold:#e5cfa5;--gold:var(--accent-gold)}
+.masthead h1,.masthead a,.cover-measure,#palette,
+.application #use-title,.application .manual h3,
+.application .application-notes > h3,.application .principles h3{
+ color:var(--accent-gold)
+}
+@supports(mask-image:url("./assets/typography-wordmark.png")){
+ .mast-wordmark .mast-logo{opacity:0}
+ .mast-wordmark::after{
+  content:"";position:absolute;display:block;width:120%;aspect-ratio:1671 / 941;
+  left:-10%;top:50%;transform:translateY(-45%);pointer-events:none;
+  background:var(--accent-gold);
+  mask:url("./assets/typography-wordmark.png") center / 100% 100% no-repeat
+ }
+}
+
+@media(prefers-reduced-motion:no-preference){
+ .application [data-arrival=true]:not([data-shown=true]):not(:focus-within){opacity:0}
+}
+
+/* Same calligraphic title and long shadow as the other book sections. */
+body .masthead::before{
+ height:clamp(90px,16vh,185px);
+ background:linear-gradient(180deg,#070609f2 0%,#0b090cbf 33%,#100c1160 65%,#100c1100 100%);
+ pointer-events:none
+}
+.masthead .section-title-mark{display:block;width:clamp(132px,17vw,224px);height:auto;transform-origin:top left}
+.masthead h1 a{display:block}
+.cover{justify-items:center;align-content:center;padding-block:0}
+.cover-measure{display:grid;place-items:center;width:min(87vw,845px);visibility:hidden}
+.cover-measure img{width:100%;height:auto;display:block}
+.application .manual .application-intro{
+ font:300 clamp(1.02rem,1.3vw,1.23rem)/1.62 "Inter",sans-serif;
+ font-synthesis:none;letter-spacing:normal
+}
+
+.application .application-intro [aria-hidden=true] .type-word{display:inline-block}
+.type-audible{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[data-writing="pending"]{visibility:hidden}
+@media(max-width:760px){.masthead .section-title-mark{width:clamp(115px,44vw,166px)}}
+@media(prefers-reduced-motion:reduce){[data-writing="pending"]{visibility:visible}}
+@media(prefers-reduced-motion:no-preference){
+ .application .display[data-shown="true"]::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(112deg,transparent 36%,#f0d7b21b 49%,transparent 62%);
+  background-size:240% 100%;background-position:0 50%;
+  animation:graphics-art-light 1.15s .17s ease-out both;
+ }
+}
+.application .display{position:relative}
+@keyframes graphics-art-light{
+ 0%{background-position:100% 50%;opacity:0}
+ 37%{opacity:.42}
+ 100%{background-position:0 50%;opacity:0}
+}
+
+/* Render the large outline at its actual cover width, never enlarge a header-sized texture. */
+.masthead .section-title-flight{
+ position:absolute;display:block;left:0;top:0;width:min(87vw,845px);height:auto;max-width:none;
+ transform-origin:top left;pointer-events:none;opacity:var(--flight-opacity,0)
+}
+.masthead .section-title-mark{opacity:var(--mast-title-opacity,1)}
+
+/* The format intro and its description now use the same editorial text setting. */
+.application .manual .application-intro,
+.application .manual .format-slot--detail p{
+ font:300 clamp(1.02rem,1.3vw,1.23rem)/1.62 "Inter",sans-serif;
+ color:#f3eee6;font-synthesis:none;letter-spacing:normal;max-width:45ch;
+}
+.application .manual .format-slot--detail p{margin-top:clamp(12px,1.6vw,22px)}
+.application .manual .application-intro{margin-bottom:clamp(17px,2.4vw,27px)}
+.application-intro [aria-hidden=true] .type-word,.format-slot .type-word,
+.principles .type-word,.flower-card .type-word{display:inline-block}
+
+/* Match the shared storefront reference; the line and glyphs are independent of the title flight. */
+:root{--section-cover:#111111;--section-title:#f8f2cd}
+.store-return{position:absolute;z-index:2;inset:0 auto 0 50%;transform:translateX(-50%);width:44px;
+ display:grid;place-items:center;pointer-events:auto;color:#f8f2cd80;border-inline:1px solid #f8f2cd45;
+ background:transparent;text-decoration:none}
+.store-return span{display:block;width:20px;height:1px;background:currentColor;box-shadow:0 -6px currentColor,0 6px currentColor}
+.store-return:hover,.store-return:focus-visible{color:var(--section-title);background:#f8f2cd10}
+.store-return:focus-visible{outline:2px solid var(--section-title);outline-offset:-3px}
+
+/* Put graphite below the existing fixed scenery, not on an opaque scrolling cover. */
+body{background:var(--section-cover)}
+.cover{background:transparent}
+body .masthead::before{
+ height:clamp(84px,15vh,185px);
+ background:linear-gradient(180deg,#171516f2 0%,#1b181bc9 34%,#201a2058 67%,#201a2000 100%);
+ opacity:var(--mast-reveal,0)
+}

@@ -16,16 +16,21 @@
     ['Графика и изображения', 30, 71, 7, 15, 'Фотографии, фактуры, паттерны, иконки и хамелеон как графический образ. Правила их выбора, обработки и сочетания в оформлении сайта.'],
     ['Интерфейс и движение', 18, 31, 12, 17, 'Сетка, навигация, кнопки и всплывающие окна. Состояния при наведении, переходы, анимация и звук, а также примеры интерфейса на компьютере и телефоне.']
   ];
+  const chapterPages = new Map([
+    ['Графика и изображения', 'graphics/index.html'],
+    ['О бренде и голос', 'brand-voice/index.html'],
+    ['Логотип', 'logo/index.html']
+  ]);
   let sectionTransitioning = false;
   sections.forEach(([name, x, y, width, height, description], index) => {
-    const opensGraphics = name === 'Графика и изображения';
-    const button = document.createElement(opensGraphics ? 'a' : 'button');
+    const target = chapterPages.get(name);
+    const button = document.createElement(target ? 'a' : 'button');
     button.className = 'brand-object';
-    if (opensGraphics) button.href = 'graphics/index.html';
+    if (target) button.href = target;
     else button.type = 'button';
     button.style.cssText = `--x:${x}%;--y:${y}%;--w:${width}%;--h:${height}%;--delay:${index * .23}s`;
     button.setAttribute('aria-label', name);
-    if (!opensGraphics) button.setAttribute('aria-haspopup', 'dialog');
+    if (!target) button.setAttribute('aria-haspopup', 'dialog');
     function highlightObject() {
       objects.style.setProperty('--spot-x', `${x}%`);
       objects.style.setProperty('--spot-y', `${y}%`);
@@ -42,7 +47,7 @@
     const point = document.createElement('span'); point.className = 'object-point'; point.setAttribute('aria-hidden', 'true');
     const label = document.createElement('span'); label.className = 'object-label'; label.textContent = name;
     button.append(point, label);
-    if (!opensGraphics) button.addEventListener('click', async () => {
+    if (!target) button.addEventListener('click', async () => {
       if (sectionTransitioning) return;
       sectionTransitioning = true;
       const titleText = document.createElement('span');

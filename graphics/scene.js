@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {GLTFLoader} from './GLTFLoader.js';
+import {GLTFLoader} from './vendor/examples/jsm/loaders/GLTFLoader.js';
 import {Software3D,prepareSoftware} from './software.js';
 const {items,stage}=window.flowerGallery;
 let canvas=document.querySelector('#canvas'); const msg=document.querySelector('#stage-message');
@@ -37,7 +37,7 @@ if(renderer){
  function ensure(i){
   const o=sets[i];if(o.status!=='idle')return;
   o.status='loading';
-  loader.load('./'+items[i][0]+'.glb', data=>{
+  loader.load('./assets/'+items[i][0]+'.glb', data=>{
     const mesh=data.scene,box=new THREE.Box3().setFromObject(mesh),ctr=box.getCenter(new THREE.Vector3()),sz=box.getSize(new THREE.Vector3());
     if(!Number.isFinite(sz.y)||sz.y<=0){o.status='failed';status();return;}
     mesh.position.sub(ctr);
