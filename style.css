@@ -1111,3 +1111,82 @@ body,.section-description,.type-intro,.type-rule-grid p,.sample-body,.paired-bod
 @media(max-width:700px){.color-surfaces h3{top:8px;}.surfaces-picker{top:48px;}.surfaces-grid{padding-top:60px;}}
 
 .surfaces-picker {border:0;box-shadow:0 8px 30px #0002;}
+
+/* Interface and motion: tactile details in the shared brand language. */
+.brand-dialog.is-motion .section-description{display:none;}
+.motion-chapter{color:#f6f1db;padding:100px 6vw 0;font-family:'Inter',sans-serif;font-weight:200;}
+.motion-chapter[hidden]{display:none;}
+.motion-lead{text-align:center;margin:0 auto 70px;}
+.motion-eyebrow,.motion-number{font:200 10px/1.6 'Inter',sans-serif;letter-spacing:.18em;color:#d9c79399;}
+.motion-chapter h3{font:400 clamp(46px,6vw,92px)/.95 'Bickham Script Three',cursive;color:#f6f1bf;margin:26px 0;}
+.motion-lead>p{font-size:14px;color:#ffffff70;}
+.motion-examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;}
+.motion-example{border-top:1px solid #d9c79355;padding-top:18px;min-width:0;}
+.motion-chapter button{font-family:'Inter',sans-serif;cursor:pointer;}
+.motion-example h4{font-weight:200;font-size:19px;margin:25px 0 12px;}
+.motion-example>p{font-size:13px;line-height:1.8;color:#ffffff75;max-width:310px;}
+.motion-button-stage,.motion-menu-stage{height:360px;display:flex;flex-direction:column;justify-content:center;align-items:center;}
+.motion-cta{position:relative;isolation:isolate;overflow:hidden;border:1px solid #f6f1bf88;color:#f6f1bf;background:transparent;padding:22px 25px;display:flex;gap:48px;align-items:center;font-size:14px;font-weight:200;}
+.motion-cta:before{content:'';position:absolute;inset:0;background:#feb6c6;z-index:-1;transform:translateY(102%);transition:transform .5s cubic-bezier(.22,.65,.25,1);}
+.motion-cta:hover:before,.motion-cta:focus-visible:before{transform:translateY(0);}.motion-cta:hover{color:#2b4321;border-color:#feb6c6;}.motion-arrow{font-size:24px;transition:transform .4s;}.motion-cta:hover .motion-arrow{transform:translate(4px,-4px);}
+.motion-feedback{font-size:11px;color:#ffffff65;text-align:center;margin-top:24px;}
+.motion-cta.is-pressed{animation:motion-press .35s;}@keyframes motion-press{50%{transform:scale(.96);}}
+.motion-bouquet{display:block;position:relative;width:100%;height:360px;margin-top:22px;border:0;padding:0;background:#2b4321;overflow:hidden;text-align:left;transition:transform .6s;}
+.motion-bouquet>img{width:100%;height:100%;object-fit:cover;object-position:center 40%;transition:transform .9s,filter .6s;filter:brightness(.8);}
+.motion-bouquet:hover,.motion-bouquet:focus-visible{transform:translateY(-8px);}.motion-bouquet:hover>img{transform:scale(1.06);filter:brightness(1);}
+.motion-bouquet-caption{position:absolute;inset:auto 20px 22px;color:#fff;font:400 33px 'Bickham Script Three',cursive;display:flex;justify-content:space-between;}
+.motion-bouquet-detail{position:absolute;inset:0;background:#182719b8;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-size:15px;line-height:1.8;opacity:0;transition:opacity .45s;}.motion-bouquet[aria-expanded=true] .motion-bouquet-detail{opacity:1;}
+.motion-menu-stage{align-items:stretch;padding:0 20px;}.motion-menu-toggle{border:0;border-bottom:1px solid #d9c79377;background:transparent;color:#f6f1bf;font-size:19px;font-weight:200;display:flex;justify-content:space-between;padding:18px 0;}.motion-menu-toggle>span{transition:transform .5s;}.motion-menu-toggle[aria-expanded=true]>span{transform:rotate(45deg);}
+.motion-menu{display:grid;grid-template-rows:repeat(3,1fr);max-height:0;overflow:hidden;transition:max-height .6s;}.motion-menu-toggle[aria-expanded=true]+.motion-menu{max-height:190px;}.motion-menu button{display:flex;justify-content:space-between;padding:17px 0;border:0;background:none;color:#ffffff66;font-size:14px;font-weight:200;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s,color .3s;}.motion-menu-toggle[aria-expanded=true]+.motion-menu button{opacity:1;transform:none;}.motion-menu button:nth-child(2){transition-delay:.08s;}.motion-menu button:nth-child(3){transition-delay:.16s;}.motion-menu button[aria-pressed=true]{color:#feb6c6;}.motion-menu-note{font-size:11px;line-height:1.6;color:#ffffff60;min-height:36px;}
+.motion-finale{min-height:95svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:9vw;padding:110px 3vw;box-sizing:border-box;}.motion-finale>video{width:100%;height:65vh;object-fit:cover;filter:brightness(calc(.2 + var(--bloom,0)*.8));transform:translateY(calc((1 - var(--bloom,0))*35px));}.motion-word-copy{font-size:clamp(18px,2vw,28px);line-height:1.65;max-width:470px;}.motion-word-copy span{transition:opacity .5s;}
+.motion-lead,.motion-example{opacity:0;transform:translateY(32px);transition:opacity 1s,transform 1s;}.motion-lead.is-revealed,.motion-example.is-revealed{opacity:1;transform:none;}.motion-example:nth-child(2){transition-delay:.12s;}.motion-example:nth-child(3){transition-delay:.24s;}
+.motion-chapter button:focus-visible{outline:2px solid #f6f1bf;outline-offset:5px;}
+@media(max-width:700px){.motion-examples{grid-template-columns:1fr;gap:45px;}.motion-chapter{padding-top:80px;}.motion-button-stage,.motion-menu-stage{height:260px;}.motion-finale{grid-template-columns:1fr;gap:35px;padding:80px 0;}.motion-finale>video{height:48vh;}.motion-finale h3{font-size:55px;}}
+@media(prefers-reduced-motion:reduce){.motion-chapter *,.motion-chapter *:before{animation:none!important;transition:none!important;}.motion-lead,.motion-example{opacity:1;transform:none;}.motion-word-copy span{opacity:1!important;}}
+
+.motion-finale>video{opacity:0;filter:brightness(.18);transform:translateY(40px);transition:opacity 1.4s ease,filter 1.8s ease,transform 1.8s cubic-bezier(.22,.65,.25,1);}
+.motion-finale.is-revealed>video{opacity:1;filter:brightness(1);transform:translateY(0);}
+.motion-word-copy span{opacity:.08;transition:opacity .65s ease;transition-delay:0s;}
+.motion-finale.is-revealed .motion-word-copy span{opacity:1;transition-delay:var(--word-delay);}
+@media(prefers-reduced-motion:reduce){.motion-finale>video{opacity:1;filter:none;transform:none;}}
+.motion-finale>video{cursor:zoom-in;transform-origin:center;transition:opacity 1.4s ease,filter 1.8s ease,transform .8s cubic-bezier(.22,.65,.25,1);}
+.motion-finale.is-revealed>video:hover{transform:translateY(0) scale(1.045);}
+@media(prefers-reduced-motion:reduce){.motion-finale.is-revealed>video:hover{transform:none;}}
+/* Keep the lower demonstration video inside its grid cell. */
+.motion-finale>video{position:relative;inset:auto;display:block;min-width:0;max-width:100%;}
+.motion-lead h3{white-space:nowrap;font-size:clamp(24px,5.7vw,88px);margin:0 0 8px;line-height:1.15;}
+.motion-lead>p{margin:0;}
+
+.motion-lead h3{font:200 clamp(19px,3.1vw,48px)/1.3 'Inter',sans-serif;color:#fff;white-space:nowrap;margin-bottom:10px;}
+.motion-lead h3 span{opacity:0;transition:opacity .55s;}
+.motion-lead.is-revealed h3 span{opacity:1;transition-delay:var(--delay);}
+@media(prefers-reduced-motion:reduce){.motion-lead h3 span{opacity:1;}}
+.motion-finale h3{font-size:clamp(36px,4.5vw,68px);line-height:1.1;}
+.motion-finale h3>span{white-space:nowrap;}
+.motion-word-copy{font-size:clamp(14px,1.25vw,19px);line-height:1.7;}
+@media(max-width:700px){.motion-finale h3{font-size:clamp(30px,7vw,48px);}}
+/* Fade chapter content before it crosses the fixed masthead. */
+.is-motion .motion-chapter{-webkit-mask-image:linear-gradient(to bottom,transparent 0px,transparent 48px,#000 170px);mask-image:linear-gradient(to bottom,transparent 0px,transparent 48px,#000 170px);-webkit-mask-size:100% 100vh;mask-size:100% 100vh;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 var(--motion-mask-y,0px);mask-position:0 var(--motion-mask-y,0px);}
+.motion-mode{display:flex;justify-content:center;gap:0;margin:-35px auto 48px;}
+.motion-mode button{padding:10px 18px;border:1px solid #d9c79355;background:transparent;color:#ffffff70;font-size:11px;font-weight:200;}.motion-mode button+button{border-left:0;}.motion-mode button[aria-pressed=true]{background:#f6f1bf;color:#23231c;}
+.motion-bouquet-overlay{position:fixed;inset:0;z-index:30;background:#080807d9;backdrop-filter:blur(15px);display:flex;align-items:center;justify-content:center;padding:7vh 8vw;box-sizing:border-box;overscroll-behavior:contain;}
+.motion-bouquet-overlay[hidden]{display:none;}
+.motion-bouquet-window{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#191916;color:#f6f1db;width:min(960px,100%);max-height:85vh;overflow:auto;animation:motion-window-in .65s cubic-bezier(.22,.65,.25,1);}
+.motion-bouquet-window>img{width:100%;height:70vh;object-fit:cover;}.motion-bouquet-window>div{padding:40px;align-self:center;}.motion-bouquet-window h3{font:400 clamp(40px,5vw,70px)/1.1 'Bickham Script Three',cursive;color:#f6f1bf;margin:25px 0;}.motion-bouquet-window p{font:200 15px/1.8 'Inter',sans-serif;color:#ffffff90;}
+.motion-window-close{position:absolute;right:16px;top:12px;z-index:1;border:0;background:#12111199;color:#f6f1bf;font:200 30px 'Inter',sans-serif;width:42px;height:42px;cursor:pointer;}
+@keyframes motion-window-in{from{opacity:0;transform:translateY(25px) scale(.96);}to{opacity:1;transform:none;}}
+.motion-disabled .motion-chapter *,.motion-disabled .motion-chapter *:before,.motion-disabled .motion-bouquet-overlay *{animation:none!important;transition:none!important;}.motion-disabled .motion-lead h3 span,.motion-disabled .motion-word-copy span{opacity:1!important;}
+@media(max-width:650px){.motion-bouquet-window{grid-template-columns:1fr;}.motion-bouquet-window>img{height:43vh;}.motion-bouquet-window>div{padding:22px;}}
+@media(prefers-reduced-motion:reduce){.motion-bouquet-window{animation:none;}}
+.motion-chapter>.motion-mode{margin:-25px auto 45px;}
+.motion-chapter>.motion-mode-end{margin:0 auto 65px;}
+.brand-dialog>.motion-mode-start{display:none;}
+.brand-dialog.is-motion>.motion-mode-start{display:flex;position:absolute;top:62svh;left:0;right:0;margin:0;z-index:8;}
+.motion-mode-start.is-entering{animation:motion-start-enter 1.1s cubic-bezier(.22,.65,.25,1) both;}
+@keyframes motion-start-enter{from{opacity:0;transform:translateY(45vh);}to{opacity:1;transform:translateY(0);}}
+.motion-disabled .motion-chapter .motion-lead,.motion-disabled .motion-chapter .motion-example{opacity:1;transform:none;}
+.motion-disabled .motion-finale>video{opacity:1;filter:none;transform:none;}
+@media(prefers-reduced-motion:reduce){.motion-mode-start.is-entering{animation:none;}}
+.brand-dialog.is-motion>.motion-mode-start{top:calc(62svh + var(--start-scroll,0px));opacity:var(--start-opacity,1);}
+.motion-mode-start.is-entering{animation-name:motion-start-rise;}
+@keyframes motion-start-rise{from{transform:translateY(45vh);}to{transform:translateY(0);}}

@@ -52,6 +52,8 @@
       const isType = index === 3;
       sectionDialog.classList.toggle('is-type', isType);
       sectionDialog.classList.toggle('is-color', name === 'Цвет');
+      sectionDialog.classList.toggle('is-motion', name === 'Интерфейс и движение');
+      sectionDialog.querySelector('.motion-chapter').hidden = name !== 'Интерфейс и движение';
       combinationSettledAt=null;
       colorOpeningPlayed=false; colorCopy.classList.remove('is-revealing');
       sectionDialog.classList.remove('meadow-introducing');

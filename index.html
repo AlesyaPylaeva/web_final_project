@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>VIVAMORPHIA — цветочная мастерская</title>
-  <link rel="stylesheet" href="style.css?v=palette-no-border-153">
+  <link rel="stylesheet" href="style.css?v=motion-168">
 </head>
 <body>
   <main>
@@ -33,6 +33,19 @@
     <div class="section-header" aria-hidden="true"><span class="section-wordmark"><img src="assets/header-wordmark.png" alt="Vivamorphia"></span></div>
     <div class="color-sky" aria-hidden="true"></div>
     <h2 id="section-title"></h2><p class="section-description"></p>
+    <div class="motion-mode motion-mode-start" role="group" aria-label="Режим анимации"><button type="button" aria-pressed="true" data-motion="off">Без движения</button><button type="button" aria-pressed="false" data-motion="on">С движением</button></div>
+    <article class="motion-chapter" hidden aria-label="Интерфейс и движение">
+
+      <header class="motion-lead"><h3>Движение начинается с прикосновения</h3></header>
+
+      <div class="motion-examples">
+        <section class="motion-example"><span class="motion-number">01 / ОТКЛИК</span><div class="motion-button-stage"><button class="motion-cta" type="button"><span>Выбрать букет</span><span class="motion-arrow">↗</span></button><p class="motion-feedback" aria-live="polite">Начни с одного прикосновения</p></div></section>
+        <section class="motion-example"><span class="motion-number">02 / ВНИМАНИЕ</span><button class="motion-bouquet" type="button" aria-expanded="false"><img src="assets/pairing-bouquet-preview.jpg" alt="Нежный розовый букет"><span class="motion-bouquet-caption">Тихое признание <span>↗</span></span><span class="motion-bouquet-detail">Пионы и орхидеи.<br>Для чувств, которым тесно в словах.</span></button></section>
+        <section class="motion-example"><span class="motion-number">03 / НАВИГАЦИЯ</span><div class="motion-menu-stage"><button class="motion-menu-toggle" type="button" aria-expanded="false" aria-controls="motion-menu">Исследовать <span>＋</span></button><nav id="motion-menu" class="motion-menu" aria-label="Пример меню" inert><button type="button" aria-pressed="true">Коллекция <span>01</span></button><button type="button" aria-pressed="false">Мастерская <span>02</span></button><button type="button" aria-pressed="false">Истории <span>03</span></button></nav><p class="motion-menu-note" aria-live="polite">Каждый букет — отдельная история.</p></div></section>
+      </div>
+      <section class="motion-finale"><video src="assets/motion-bouquet.mp4?v=2" autoplay loop muted playsinline preload="auto" aria-label="Анимация букета"></video><div><h3><span>Красота раскрывается</span><br><span>постепенно</span></h3><p class="motion-word-copy">Плавность продолжает характер бренда. Отклик помогает почувствовать связь с каждым действием.</p></div></section>
+      <div class="motion-mode motion-mode-end" role="group" aria-label="Режим анимации"><button type="button" aria-pressed="true" data-motion="off">Без движения</button><button type="button" aria-pressed="false" data-motion="on">С движением</button></div>
+    </article>
     <article class="color-chapter" hidden aria-label="Цветочная палитра">
       <div class="meadow-intro" aria-label="Цвета, которые мы используем"><span>Цвета,</span> <span>которые</span> <span>мы</span> <span>используем</span></div>
       <div class="meadow-hint">Наведи курсор на цветы</div>
@@ -88,6 +101,7 @@
       </g>
     </svg>
   </button>
-  <script src="scroll.js?v=palette-no-border-153"></script>
+  <script src="scroll.js?v=motion-168"></script>
+  <script src="motion.js?v=12"></script>
 </body>
 </html>
