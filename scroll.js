@@ -450,6 +450,24 @@
   const poemControls = sectionDialog.querySelector('.type-poem-controls');
   const poemText = sectionDialog.querySelector('.type-poem-accessible p').textContent;
   let poemStartedAt = null, poemLayout = [], poemWidth = 0, poemHeight = 0;
+  const typingAudio=new Audio('assets/typography-typewriter.mp3');
+  typingAudio.loop=true;typingAudio.volume=0;
+  let typingTarget=0,typingFrame=0;
+  function fadeTyping(){
+    typingFrame=0;
+    typingAudio.volume+=(typingTarget-typingAudio.volume)*.07;
+    if(Math.abs(typingTarget-typingAudio.volume)<.002)typingAudio.volume=typingTarget;
+    if(typingAudio.volume!==typingTarget)typingFrame=requestAnimationFrame(fadeTyping);
+    else if(!typingTarget)typingAudio.pause();
+  }
+  function setTyping(active){
+    const next=active?.32:0;if(next===typingTarget)return;
+    typingTarget=next;
+    if(active){typingAudio.currentTime=0;typingAudio.play().catch(()=>{});}
+    if(!typingFrame)typingFrame=requestAnimationFrame(fadeTyping);
+  }
+  sectionDialog.addEventListener('close',()=>setTyping(false));
+
   let poemPointer = null;
   let poemDrawSignature = '';
   const poemSliders = sectionDialog.querySelector('.poem-sliders');
@@ -645,6 +663,7 @@
       }
     });
     let poemRunning = false;
+    if(!sectionDialog.classList.contains('is-type'))setTyping(false);
     if (sectionDialog.classList.contains('is-type')) {
       let scroll = sectionDialog.scrollTop / window.innerHeight;
       if (scroll >= .85 && poemStartedAt === null) poemStartedAt = performance.now();
@@ -654,6 +673,7 @@
       if (scroll < .85) poemStartedAt = null;
       else if (poemStartedAt === null) poemStartedAt = performance.now();
       const poemElapsed = poemStartedAt === null ? -10000 : performance.now()-poemStartedAt;
+      setTyping(sectionDialog.open && !introReduced && scroll>=.85 && scroll<4 && poemElapsed>=0 && poemElapsed<poemLayout.length*55+200);
       const blackExit = Math.min(1,Math.max(0,(scroll-3)/1));
       cutout.style.opacity = '1';
       cutout.style.transform = `translate3d(0,${-blackExit*100}%,0)`;
@@ -741,14 +761,36 @@
   let soundEnabled = false, lightLevel = 0, currentVolume = 0, audioFrame = 0;
   audio.volume = 0;
   function fadeAudio() {
-    const desired = soundEnabled ? lightLevel * .35 : 0;
+    const desired = soundEnabled && !document.body.classList.contains('section-open') ? lightLevel * .35 : 0;
     currentVolume += (desired - currentVolume) * .045;
     if (Math.abs(desired - currentVolume) < .001) currentVolume = desired;
     audio.volume = currentVolume;
     if (currentVolume !== desired) audioFrame = requestAnimationFrame(fadeAudio);
-    else { audioFrame = 0; if (!soundEnabled) audio.pause(); }
+    else { audioFrame = 0; if (!soundEnabled || document.body.classList.contains('section-open')) audio.pause(); }
   }
   function updateAudio() { if (!audioFrame) audioFrame = requestAnimationFrame(fadeAudio); }
+  function syncSectionAudio() {
+    if(document.body.classList.contains('section-open')) {
+      updateAudio();
+    } else if(soundEnabled) {
+      audio.play().then(updateAudio).catch(()=>{});
+    }
+  }
+  new MutationObserver(syncSectionAudio).observe(document.body,{attributes:true,attributeFilter:['class']});
+  // Preserve the listening position when visiting the separate graphics page.
+  document.querySelector('a[href="graphics/index.html"]')?.addEventListener('click',()=>{
+    sessionStorage.setItem('vivamorphia-street-return',JSON.stringify({enabled:soundEnabled,time:audio.currentTime}));audio.pause();
+  });
+  const savedStreet=sessionStorage.getItem('vivamorphia-street-return');
+  if(savedStreet){
+    sessionStorage.removeItem('vivamorphia-street-return');
+    try{const saved=JSON.parse(savedStreet);soundEnabled=!!saved.enabled;audio.currentTime=saved.time||0;
+      soundButton.setAttribute('aria-pressed',String(soundEnabled));
+      setSoundLabel(soundEnabled?'Выключить звук улицы':'Включить звук улицы');
+      if(soundEnabled)audio.play().then(updateAudio).catch(()=>{});
+    }catch{}
+  }
+  window.addEventListener('pageshow',syncSectionAudio);
   function setSoundLabel(label) {
     soundButton.setAttribute('aria-label', label);
     soundButton.title = label;
